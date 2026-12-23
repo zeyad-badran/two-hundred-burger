@@ -11,8 +11,6 @@ const buttonVariants = cva(
         outline: 'border-2 border-cream text-cream hover:bg-cream hover:text-char',
         cheese: 'bg-cheese text-crust hover:bg-paper-light',
         outlineLight: 'border-2 border-paper-light text-paper-light hover:bg-paper-light hover:text-ketchup',
-        whatsapp: 'bg-cream text-char hover:bg-sear hover:text-char-surface',
-        ghost: 'text-cream-muted hover:text-cream',
       },
       size: {
         default: 'h-14 px-7 text-base',
@@ -28,14 +26,12 @@ const buttonVariants = cva(
   }
 );
 
-export interface ButtonProps
+interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
-  asChild?: boolean;
-}
+    VariantProps<typeof buttonVariants> {}
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild: _asChild, ...props }, ref) => {
+  ({ className, variant, size, ...props }, ref) => {
     return (
       <button className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
     );

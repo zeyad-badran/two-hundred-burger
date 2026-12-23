@@ -26,15 +26,15 @@ const config: Config = {
           hover: v('ground-surface'),
         },
         // Errors / urgency
-        ember: { DEFAULT: v('ember'), dark: v('ember-dark'), light: v('ember-light') },
+        ember: v('ember'),
         // Main action colour
-        sear: { DEFAULT: v('sear'), dark: v('sear-dark'), light: v('sear-light') },
+        sear: { DEFAULT: v('sear'), dark: v('sear-dark') },
         // Text
         cream: { DEFAULT: v('ink'), muted: v('ink-muted'), dim: v('ink-dim') },
         // Public site, taken from the restaurant's black, red and cheddar packaging.
         // crust and ketchup: big fields. paper: reading surfaces. cheese: things to press.
         paper: { DEFAULT: '#F3DFC0', light: '#FFF8EC' },
-        ketchup: { DEFAULT: '#B01217', dark: '#8E0C11' },
+        ketchup: '#B01217',
         cheese: '#FFB627',
         crust: '#14100E',
       },

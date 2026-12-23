@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useReducer, useState, ReactNode } from 'react';
 
-export type CartItem = {
+type CartItem = {
   id: string;
   name: string;
   price: string;
@@ -11,9 +11,8 @@ export type CartItem = {
   option?: string;
 };
 
-export type ToastState = {
+type ToastState = {
   item: Omit<CartItem, 'quantity'>;
-  timestamp: number;
   cartQuantity: number;
 };
 
@@ -93,8 +92,7 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 const CART_STORAGE_KEY = 'thb-cart-storage';
 
-// Phase 2: We will connect this to a real backend database for checkout and persistence
-// Currently it just operates fully in the browser and saves to localStorage.
+// The cart lives in the browser and is saved to localStorage.
 export function CartProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(cartReducer, initialState);
   const [toast, setToast] = useState<ToastState | null>(null);
@@ -128,7 +126,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const existing = state.items.find(i => i.id === item.id && i.option === item.option);
     const newQuantity = existing ? existing.quantity + 1 : 1;
     
-    setToast({ item, timestamp: Date.now(), cartQuantity: newQuantity });
+    setToast({ item, cartQuantity: newQuantity });
   };
 
   const hideToast = () => setToast(null);

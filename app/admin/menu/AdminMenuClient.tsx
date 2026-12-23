@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
+import { menuImage } from '@/lib/menu-images';
 import Link from 'next/link';
 
 type MenuItem = {
@@ -185,7 +186,7 @@ export default function AdminMenuClient() {
               <div className="w-16 h-16 bg-char-dark rounded overflow-hidden flex-shrink-0">
                 {(item.image_url || item.image_path) && (
                   /* eslint-disable-next-line @next/next/no-img-element */
-                  <img src={item.image_url || item.image_path} alt={item.name_en} className="w-full h-full object-cover" />
+                  <img src={menuImage(item.image_url || item.image_path)} alt={item.name_en} className="w-full h-full object-cover" />
                 )}
               </div>
               <div className="flex-1">
@@ -260,7 +261,7 @@ export default function AdminMenuClient() {
                     <div className="w-32 h-24 bg-char-dark rounded overflow-hidden flex-shrink-0 flex items-center justify-center border border-char-line relative">
                       {(editingItem.image_url || editingItem.image_path) ? (
                         /* eslint-disable-next-line @next/next/no-img-element */
-                        <img src={editingItem.image_url || editingItem.image_path} alt="Preview" className="w-full h-full object-cover" />
+                        <img src={menuImage(editingItem.image_url || editingItem.image_path)} alt="Preview" className="w-full h-full object-cover" />
                       ) : (
                         <span className="text-xs text-cream-muted">No Image</span>
                       )}

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { AlertCircle, ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { branches } from '@/lib/branches';
 import { calculateDistanceKm, isWithinDeliveryRadius } from '@/lib/delivery/distance';
@@ -34,7 +34,6 @@ export default function CheckoutPage() {
   const [paymentMethod, setPaymentMethod] = useState<'card' | 'cash'>('card');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<{name?: string, phone?: string, address?: string, map?: string, general?: string}>({});
-  const [successOrderId, setSuccessOrderId] = useState<string | null>(null);
   
   const [branchId, setBranchId] = useState<string>(branches[0].id);
   const [deliveryLat, setDeliveryLat] = useState<number | null>(null);

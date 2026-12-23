@@ -3,8 +3,8 @@
 import React, { createContext, useContext } from 'react';
 import { siteConfigEn, siteConfigAr, menuItemsEn, menuItemsAr, type MenuItem } from './site-config';
 
-export type Locale = 'en' | 'ar';
-export type SiteConfig = typeof siteConfigEn;
+type Locale = 'en' | 'ar';
+type SiteConfig = typeof siteConfigEn;
 
 interface I18nContextType {
   locale: Locale;

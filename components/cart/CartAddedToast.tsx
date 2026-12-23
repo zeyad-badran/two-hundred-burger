@@ -11,7 +11,7 @@ interface CartAddedToastProps {
 
 export default function CartAddedToast({ onOpenCart }: CartAddedToastProps) {
   const { toast, hideToast } = useCart();
-  const { dict, locale } = useI18n();
+  const { dict } = useI18n();
   const [mounted, setMounted] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [activeToast, setActiveToast] = useState(toast);

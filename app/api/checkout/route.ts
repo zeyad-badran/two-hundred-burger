@@ -130,7 +130,6 @@ export async function POST(request: Request) {
     if (fulfillment === 'delivery' && secureDistance !== null) {
       secureDeliveryFee = calculateDeliveryFee(secureDistance, secureSubtotal, branchConfig);
     }
-    const finalTotal = secureSubtotal + secureDeliveryFee;
 
     // 5. Update the order with the secure calculations
     const { error: orderUpdateError } = await supabaseAdmin
@@ -176,12 +175,7 @@ export async function POST(request: Request) {
     }
 
     // 7. Create payment session for card
-    const { redirectUrl } = await createPaymentSession(
-      order.id,
-      finalTotal, // Final total including delivery fee used here!
-      customerName,
-      customerPhone
-    );
+    const { redirectUrl } = await createPaymentSession(order.id);
 
     return NextResponse.json({ success: true, orderId: order.id, redirectUrl }, { status: 200 });
   } catch (error: any) {

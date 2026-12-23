@@ -10,10 +10,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Missing order ID' }, { status: 400 });
     }
 
-    // 1. Fetch the order details needed for the payment session
+    // 1. Fetch the order
     const { data: order, error } = await supabaseAdmin
       .from('orders')
-      .select('id, subtotal, customer_name, customer_phone, status')
+      .select('id, status')
       .eq('id', orderId)
       .single();
 
@@ -26,12 +26,7 @@ export async function POST(request: Request) {
     }
 
     // 2. Create a new payment session
-    const { redirectUrl } = await createPaymentSession(
-      order.id,
-      order.subtotal,
-      order.customer_name,
-      order.customer_phone
-    );
+    const { redirectUrl } = await createPaymentSession(order.id);
 
     // 3. Reset the order status to pending for the new attempt
     await supabaseAdmin

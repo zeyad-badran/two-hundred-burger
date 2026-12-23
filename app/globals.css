@@ -13,11 +13,8 @@
     --ink-muted: 84 66 52;
     --ink-dim: 100 79 62;
     --sear: 176 18 23;
-    --sear-light: 190 22 28;
     --sear-dark: 142 12 17;
     --ember: 138 10 16;
-    --ember-light: 176 18 23;
-    --ember-dark: 110 8 12;
   }
 
   /* Staff screens keep the dark, low-glare palette */
@@ -30,11 +27,8 @@
     --ink-muted: 184 169 154;
     --ink-dim: 138 123 110;
     --sear: 232 163 61;
-    --sear-light: 243 197 108;
     --sear-dark: 196 132 42;
     --ember: 193 68 14;
-    --ember-light: 226 98 31;
-    --ember-dark: 138 48 9;
   }
 
   html {
@@ -297,10 +291,6 @@
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;

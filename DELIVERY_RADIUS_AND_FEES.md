@@ -9,13 +9,8 @@ This system enforces strict radius limits and validates all financial calculatio
 Delivery rules are defined per branch in `lib/branches.ts`.
 
 ```typescript
-export interface Branch {
-  id: string;
-  name_en: string;
-  name_ar: string;
-  address_en: string;
-  address_ar: string;
-  is_active: boolean;
+export type Branch = {
+  // name, address, phone and map link, then:
   latitude: number;
   longitude: number;
   delivery_radius_km: number;
@@ -23,7 +18,7 @@ export interface Branch {
   included_distance_km: number;
   fee_per_extra_km: number;
   minimum_delivery_fee: number;
-}
+};
 ```
 
 ### Fee Calculation Logic
@@ -46,7 +41,7 @@ Distance is calculated using the Haversine formula in `lib/delivery/distance.ts`
 ### Backend (Server-Side Source of Truth)
 - **Security Check:** The `app/api/checkout/route.ts` recalculates the distance and fee independently.
 - **Verification:** It rejects the order (`400 Bad Request`) if the distance is beyond the allowed radius.
-- **Financial Integrity:** The final total sent to the payment provider (PayTabs) and saved to the database includes the securely calculated delivery fee.
+- **Financial Integrity:** The delivery fee saved with the order is the one calculated on the server.
 
 ## Database Schema Changes
 The following columns were added to the `orders` table via migration:
@@ -61,5 +56,5 @@ The following columns were added to the `orders` table via migration:
 - **Kitchen Dashboard:** Shows delivery distance and fee on the order cards.
 - **Receipts:** Prints the delivery fee and distance.
 - **WhatsApp Notifications:** Includes distance, fee, and location link.
-- **Order Tracking:** Customers see the separated delivery fee.
+- **Order result page:** Customers see the separated delivery fee.
 - **Admin Dashboard:** Total revenue KPI now correctly includes delivery fees.

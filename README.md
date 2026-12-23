@@ -1,144 +1,70 @@
-# Two Hundred Burger — Demo Website
+# Two Hundred Burger
 
-A modern, mobile-first proposal website for **Two Hundred Burger**, a burger restaurant
-in Amman, Jordan. Built with Next.js, TypeScript, Tailwind CSS, and Framer Motion.
+Website and online ordering for Two Hundred Burger, a smash burger restaurant in Amman, Jordan.
+English at `/`, Arabic (right to left) at `/ar`.
 
-> **Note:** This is a demo/proposal site, not the restaurant's official website yet.
-> The footer and metadata reflect that until the business approves and launches it.
+> This is a proposal site. The menu, prices and delivery rates are samples until the
+> restaurant confirms them, and card payment is a demo that takes no money.
 
-### Completed System Phases:
-- **Phase 1**: Shopping cart
-- **Phase 2**: Checkout + Supabase order storage
-- **Phase 3**: Mock payment mode + Cash on Delivery
-- **Phase 4**: Manual WhatsApp restaurant notification
-- **Phase 5**: Password-protected kitchen dashboard
-- **Phase 6**: Final QA, Polish, Demo Readiness, and Owner Presentation
+## What is in it
 
----
+- Public site: menu, cart, checkout with a map pin and delivery fee, WhatsApp ordering
+- `/kitchen`: live orders and printable receipts for staff
+- `/admin`: sales summary and menu editing for the owner
 
-## 1. Tech Stack
+Built with Next.js 14, TypeScript, Tailwind CSS, Framer Motion, Leaflet and Supabase.
 
-- **Next.js 14** (App Router)
-- **TypeScript**
-- **Tailwind CSS** + `tailwindcss-animate`
-- **shadcn/ui**-style components (`Button`, `Input`, `Textarea` in `components/ui/`)
-- **Framer Motion** for scroll/entrance animations
-- **lucide-react** for icons
+## Run it
 
----
-
-## 2. Run Locally
+Needs Node.js 18.18 or newer.
 
 ```bash
-# 1. Install dependencies
 npm install
-
-# 2. Start the dev server
 npm run dev
-
-# 3. Open http://localhost:3000
 ```
 
-Requires Node.js 18.18+ (or 20+ recommended).
+Open http://localhost:3000. Without the settings below, the public site runs with its built-in
+menu, but orders, `/kitchen` and `/admin` do not work.
 
----
+## Settings
 
-## 3. Deploy to Vercel
+Put these in `.env.local` on your computer and in the environment variables of your host.
+Never commit them.
 
-**Option A — via GitHub (recommended):**
-1. Push this project to a new GitHub repository.
-2. Go to [vercel.com/new](https://vercel.com/new) and import the repo.
-3. Vercel auto-detects Next.js — click **Deploy**. No config needed.
-
-**Option B — via Vercel CLI:**
-```bash
-npm i -g vercel
-vercel
-```
-
-After deploying, update `siteConfig.url` in `lib/site-config.ts` to your real domain
-(e.g. `https://twohundredburger.com`) so Open Graph / SEO tags are correct.
-
----
-
-## 4. Where to Edit Content (everything in one file)
-
-Almost all editable content lives in **`lib/site-config.ts`**:
-
-| What to change | Where |
+| Name | Needed for |
 |---|---|
-| Restaurant name, tagline | `siteConfig.name`, `siteConfig.tagline` |
-| Phone number | `siteConfig.phoneDisplay` / `phoneHref` |
-| WhatsApp number | `siteConfig.whatsappNumber` (currently `962790444939`, used across all "Order on WhatsApp" buttons) |
-| Google rating and number of reviews | `siteConfig.google` |
-| Branches: address, phone, hours, map link, delivery rates | `lib/branches.ts` |
-| Social media links | `siteConfig.social` |
-| Menu items, descriptions, prices | `menuItems` array |
+| `NEXT_PUBLIC_SUPABASE_URL` | Database address |
+| `SUPABASE_SECRET_KEY` | Database access from the server. Secret |
+| `STAFF_DASHBOARD_PASSWORD`, `STAFF_SESSION_SECRET` | `/kitchen` sign-in. Secret |
+| `OWNER_ADMIN_PASSWORD`, `OWNER_SESSION_SECRET` | `/admin` sign-in. Secret |
+| `NEXT_PUBLIC_APP_URL` | Public address of the site, used for links and search engines |
+| `RESTAURANT_WHATSAPP_NUMBER` | Number that receives order messages. Optional |
+| `PAYMENT_MODE` | Only `mock` (the default) exists so far |
+| `NOTIFICATION_MODE` | Defaults to `manual` |
+| `KITCHEN_POLL_INTERVAL_MS` | How often the kitchen screen refreshes. Defaults to 10000 |
+| `NEXT_PUBLIC_SITE_MODE` | Set to `demo` to show the demo bar at the top of the site. Optional |
 
-You should **not need to touch component files** (`components/*.tsx`) for routine
-content updates — only for structural/design changes.
+## Database
 
----
+The SQL files in `supabase/` run in the Supabase SQL editor: `schema.sql` first, then the
+`phase-*` files in number order. `clear-orders.sql` deletes every order, so use it only to
+remove test data before launch.
 
-## 5. Images — What You Need to Add
+## Deploy
 
-All images live in `public/images/`. Every photo is a free Unsplash stock
-photo, listed in `public/images/CREDITS.md`. Replace them with the restaurant's own food
-photos before launch, keeping the same filenames:
+Import the repository in Vercel or Netlify, add the settings above, and deploy. Both detect
+Next.js by themselves.
 
-| Folder | Used for |
+## Edit the content
+
+| What | Where |
 |---|---|
-| `hero/` | The burger that lands on the headline (transparent background) |
-| `menu/` | Menu items (transparent background, about 1000px) |
-| `kitchen/` | The press, sear, stack photos, the chicken feature and the group orders photo |
-| `og-cover.jpg` | Social share preview, 1200×630px |
+| Texts, WhatsApp number, social links, built-in menu | `lib/site-config.ts` (English and Arabic) |
+| Branches: address, phone, hours, delivery rates | `lib/branches.ts` |
+| Live menu and prices, once the database is connected | `/admin/menu` |
+| Pictures | `public/images/`, sources in `public/images/CREDITS.md` |
 
-**Important:** Do not use photos scraped from Google Images, Instagram, Facebook,
-Talabat, or any other source you don't have rights to. Options:
-- Commission real food photography once the client approves.
-- Use a licensed stock photo service (e.g. Unsplash for food photography that
-  allows commercial use, or a paid stock library) as a temporary placeholder.
-- Generate placeholder images with an AI image tool for the pitch, clearly
-  understanding they'll be swapped for real photos before public launch.
+How delivery fees are worked out: [DELIVERY_RADIUS_AND_FEES.md](DELIVERY_RADIUS_AND_FEES.md).
 
-All `<Image>` components already use `next/image` for optimization and have
-descriptive `alt` text for SEO (e.g. *"Premium smash burger in Amman Jordan"*) —
-you only need to drop in the correctly named files.
-
----
-
-## 6. Arabic Language (Future)
-
-The site ships in English but is structured to make an Arabic version straightforward:
-- Text content is centralized in `lib/site-config.ts`.
-- See the comment block in `app/layout.tsx` for the recommended approach
-  (`app/[locale]/layout.tsx`, `dir="rtl"`, and an Arabic font pairing).
-
----
-
-## 7. Launch & Demo Documentation
-
-Check the root directory for additional files related to launching and demoing the project:
-- **`TEST_DATA_CLEANUP.md`**: How to safely delete all demo orders from the Supabase database before launching.
-- **`DEPLOYMENT_CHECKLIST.md`**: Vercel deployment steps and required environment variables.
-- **`OWNER_DEMO_SCRIPT.md`**: A presentation script designed for pitching this software to the restaurant owner.
-
----
-
-## 8. Project Structure
-
-```
-app/
-  layout.tsx        → fonts, global <head> SEO metadata
-  page.tsx           → assembles all sections + JSON-LD structured data
-  globals.css        → Tailwind base styles, ticket-card + eyebrow utilities
-components/
-  Header.tsx, Hero.tsx, Menu.tsx, About.tsx, Feature.tsx,
-  Reviews.tsx, Delivery.tsx, Location.tsx, Contact.tsx, Footer.tsx
-  WhatsAppFloatButton.tsx, FadeIn.tsx
-  ui/                → button.tsx, input.tsx, textarea.tsx (shadcn-style)
-lib/
-  site-config.ts      → ALL editable content (menu, prices, contact, hours)
-  utils.ts            → cn() class-merging helper
-public/images/         → drop real photos here (see table above)
-```
+The food photos are free stock photos. Replace them with the restaurant's own, keeping the file
+names, before launch.

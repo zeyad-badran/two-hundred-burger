@@ -47,7 +47,6 @@ export default function KitchenDashboardClient({ pollIntervalMs }: { pollInterva
   const [error, setError] = useState<string | null>(null);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [isMuted, setIsMuted] = useState(true);
-  const [hasInteracted, setHasInteracted] = useState(false);
   const prevNewCountRef = useRef<number>(0);
 
   useEffect(() => {
@@ -63,14 +62,13 @@ export default function KitchenDashboardClient({ pollIntervalMs }: { pollInterva
     const newVal = !isMuted;
     setIsMuted(newVal);
     localStorage.setItem('kitchen_muted', String(newVal));
-    setHasInteracted(true);
   };
 
   const playBeep = useCallback(() => {
     try {
       const audio = new Audio('/sounds/new-order.wav');
       audio.play().catch((e) => {
-        console.log('Audio playback failed, falling back to beep', e);
+        console.warn('Audio playback failed, falling back to beep', e);
         // Fallback beep
         const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
         const osc = ctx.createOscillator();
@@ -84,7 +82,7 @@ export default function KitchenDashboardClient({ pollIntervalMs }: { pollInterva
         osc.stop(ctx.currentTime + 0.3);
       });
     } catch (e) {
-      console.log('Audio playback completely failed', e);
+      console.warn('Audio playback completely failed', e);
     }
   }, []);
 

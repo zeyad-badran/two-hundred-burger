@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 
+// Read from the database on every request, never at build time
+export const dynamic = 'force-dynamic';
+
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
@@ -10,7 +13,6 @@ export async function GET(request: Request) {
     const { data, error } = await supabaseAdmin
       .from('menu_items')
       .select(`
-        id,
         slug,
         category,
         price,
@@ -18,7 +20,6 @@ export async function GET(request: Request) {
         image_url,
         image_alt_en,
         image_alt_ar,
-        tags,
         options,
         is_featured,
         name:name_${locale},
@@ -33,8 +34,7 @@ export async function GET(request: Request) {
 
     // Transform raw DB schema slightly to match frontend `MenuItem` type seamlessly
     const formattedData = data.map((item: any) => ({
-      id: item.slug, // Frontend uses slug as ID generally, but we can pass real ID too
-      db_id: item.id,
+      id: item.slug,
       name: item.name,
       description: item.description,
       price: item.price.toString(),
@@ -42,7 +42,6 @@ export async function GET(request: Request) {
       image_alt: locale === 'ar' ? (item.image_alt_ar || item.name) : (item.image_alt_en || item.name),
       category: item.category,
       featured: item.is_featured,
-      tags: item.tags || [],
       options: item.options || []
     }));
 

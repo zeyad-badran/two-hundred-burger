@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 
 export async function GET(
-  request: Request,
+  _request: Request,
   { params }: { params: { orderId: string } }
 ) {
   try {

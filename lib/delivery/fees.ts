@@ -1,4 +1,4 @@
-export interface DeliveryRules {
+interface DeliveryRules {
   base_delivery_fee: number;
   included_distance_km: number;
   fee_per_extra_km: number;

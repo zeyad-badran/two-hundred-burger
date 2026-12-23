@@ -16,8 +16,6 @@
 
 export const siteConfigEn = {
   name: 'Two Hundred Burger',
-  shortName: '200 Burger',
-  tagline: 'Crafted Burgers. Bold Flavor. Made Fresh.',
   description:
     'Demo website concept built as a proposal. Serving premium smash burgers, crispy chicken, and loaded fries in Amman, Jordan. Not the official website.',
   url: process.env.NEXT_PUBLIC_APP_URL || 'https://two-hundred-burger.vercel.app',
@@ -25,7 +23,6 @@ export const siteConfigEn = {
 
   // === CONTACT — change these to the real numbers ===
   phoneDisplay: '07 9755 5693',
-  phoneHref: 'tel:+962797555693',
   whatsappNumber: '962790444939',
   get whatsappLink() {
     return `https://wa.me/${this.whatsappNumber}`;
@@ -34,12 +31,11 @@ export const siteConfigEn = {
   // === LOCATION — replace with the real address + map embed ===
   address: {
     line1: 'Al-Bonayat St.',
-    line2: 'Amman, Jordan',
     mapLink: 'https://www.google.com/maps/search/?api=1&query=Two+hundred+Burger+VVMW%2B5MW+Amman',
   },
 
-  // Google listing: update these two numbers now and then.
-  google: { rating: 4.6, count: 139, priceRange: 'JOD 5 to 10' },
+  // Google listing: update this now and then, with the count in ui.reviews.title.
+  google: { rating: 4.6 },
 
   social: {
     instagram: 'https://instagram.com/', // (Pending Owner Setup)
@@ -57,12 +53,7 @@ export const siteConfigEn = {
       intro: 'Fresh beef, pressed flat on a 400°F griddle until the edges go crisp. Tucked into buttered brioche.',
       pressLabel: 'Press the burger',
     },
-    offers: {
-      title: 'Featured Offers',
-      subtitle: 'Hand-picked for you',
-    },
     menu: {
-      eyebrow: 'The Menu',
       title: 'Pick your smash',
       subtitle: 'Prices are in Jordanian dinar. Want a different patty, extra sauce or a double? Just ask.',
       addToCart: 'Add to cart',
@@ -86,13 +77,7 @@ export const siteConfigEn = {
       sides: 'Sides',
       drinks: 'Drinks',
     },
-    tags: {
-      'Popular': 'Popular',
-      'Best Seller': 'Best Seller',
-      'Crispy': 'Crispy',
-    },
     about: {
-      eyebrow: 'Quality Commitment',
       title: 'It starts round. It leaves flat.',
       subtitle: 'Pressing the beef thin gives it more edge, and the edge is the best part.',
       feature1Title: 'Press',
@@ -111,13 +96,11 @@ export const siteConfigEn = {
       km: 'km',
     },
     location: {
-      eyebrow: 'Find Us',
       title: 'Two branches in Amman',
     },
     franchise: {
       title: 'Feeding a crowd?',
       subtitle: 'Tell us how many people and when. We will reply with a price.',
-      button: 'Contact Us',
       opportunities: {
         catering: {
           title: 'Catering',
@@ -134,7 +117,6 @@ export const siteConfigEn = {
       }
     },
     nav: {
-      quickLinks: 'Quick Links',
       menu: 'Menu',
       about: 'How we cook',
       reviews: 'Reviews',
@@ -142,7 +124,6 @@ export const siteConfigEn = {
       contact: 'Contact',
     },
     reviews: {
-      eyebrow: 'Customer Reviews',
       title: 'Rated by 139 people on Google',
       perPerson: 'Most people spend JOD 5 to 10 each.',
       readOnGoogle: 'Read the Google reviews',
@@ -154,19 +135,16 @@ export const siteConfigEn = {
     checkout: {
       title: 'Checkout',
       backToMenu: 'Return to Menu',
-      deliveryInfo: 'Delivery Information',
       fullName: 'Full Name',
       phone: 'Phone Number',
       phonePlaceholder: '079 123 4567',
       address: 'Delivery Address',
       addressPlaceholder: 'Street, Building, Apartment',
-      pickupBranch: 'Select Pickup Branch',
       notes: 'Order Notes',
       notesPlaceholder: 'No onions, extra sauce on the side...',
       paymentMethod: 'Payment Method',
       payCardDemo: 'Pay by Card (Demo)',
       cashOnDelivery: 'Cash on Delivery',
-      orderSummary: 'Order Summary',
       subtotal: 'Subtotal',
       deliveryFee: 'Delivery Fee',
       total: 'Total',
@@ -179,27 +157,18 @@ export const siteConfigEn = {
     },
     paymentResult: {
       successTitle: 'Order Received!',
-      successDesc: 'Restaurant notification is prepared (manual mode).',
       failureTitle: 'Payment Failed',
-      failureDesc: 'There was an issue processing your mock payment.',
-      whatsappReady: 'Restaurant notification is ready to send manually.',
       sendWhatsapp: 'Send WhatsApp to Restaurant',
       tryAgain: 'Try Again',
       returnHome: 'Return to Home',
     },
     contact: {
-      eyebrow: 'Get in Touch',
-      title: 'Questions, catering, or feedback?',
-      subtitle: 'Send us a message and we\'ll get back to you shortly — or skip the form and message us directly on WhatsApp for a faster reply.',
-      whatsappBtn: 'Message on WhatsApp',
       formName: 'Name',
-      formNamePlaceholder: 'Your name',
       formPhone: 'Phone',
       formMessage: 'Message',
       formMessagePlaceholder: 'Tell us what you need...',
       formSubmit: 'Open in WhatsApp',
       thanksTitle: 'Thanks, {name}!',
-      thanksDesc: 'This is a demo form — in the live site, your message would be sent to the restaurant now.',
     }
   }
 };
@@ -217,7 +186,6 @@ export type MenuItem = {
   image_alt?: string;
   category: 'burgers' | 'sides' | 'drinks';
   featured?: boolean;
-  tags?: string[];
   options?: string[];
 };
 
@@ -229,7 +197,6 @@ export const menuItemsEn: MenuItem[] = [
     price: '4.50', 
     image: '/images/menu/classic-burger.webp', 
     category: 'burgers',
-    tags: ['Popular'],
   },
   {
     id: 'double-smash',
@@ -239,7 +206,6 @@ export const menuItemsEn: MenuItem[] = [
     image: '/images/menu/double-smash.webp',
     category: 'burgers',
     featured: true,
-    tags: ['Best Seller'],
   },
   {
     id: 'crispy-chicken',
@@ -248,7 +214,6 @@ export const menuItemsEn: MenuItem[] = [
     price: '5.00',
     image: '/images/menu/crispy-chicken.webp',
     category: 'burgers',
-    tags: ['Crispy'],
   },
   {
     id: 'loaded-fries',
@@ -277,22 +242,18 @@ export const menuItemsEn: MenuItem[] = [
   },
 ];
 
-
 // ============================================================================
 // ARABIC TRANSLATIONS (RTL)
 // ============================================================================
 
 export const siteConfigAr = {
   name: 'Two Hundred Burger',
-  shortName: '200 Burger',
-  tagline: 'برغر محضّر بعناية. نكهة قوية. طازج كل يوم.',
   description:
     'نسخة تجريبية. نقدم برغر سماش فاخر، دجاج مقرمش، وبطاطا طازجة في عمّان، الأردن. ليس الموقع الرسمي.',
   url: process.env.NEXT_PUBLIC_APP_URL || 'https://two-hundred-burger.vercel.app',
   locale: 'ar_JO',
 
   phoneDisplay: '07 9755 5693',
-  phoneHref: 'tel:+962797555693',
   whatsappNumber: '962790444939',
   get whatsappLink() {
     return `https://wa.me/${this.whatsappNumber}`;
@@ -300,11 +261,10 @@ export const siteConfigAr = {
 
   address: {
     line1: 'شارع البنيات',
-    line2: 'عمّان، الأردن',
     mapLink: 'https://www.google.com/maps/search/?api=1&query=Two+hundred+Burger+VVMW%2B5MW+Amman',
   },
 
-  google: { rating: 4.6, count: 139, priceRange: '5 إلى 10 د.أ' },
+  google: { rating: 4.6 },
 
   social: {
     instagram: 'https://instagram.com/',
@@ -322,12 +282,7 @@ export const siteConfigAr = {
       intro: 'لحم بقري طازج، يُكبس على صاج ساخن جداً حتى تتقرمش أطرافه، داخل خبز بريوش محمّص بالزبدة.',
       pressLabel: 'اكبس البرغر',
     },
-    offers: {
-      title: 'عروض مميزة',
-      subtitle: 'اخترناها خصيصاً لك',
-    },
     menu: {
-      eyebrow: 'القائمة',
       title: 'اختر السماش',
       subtitle: 'الأسعار بالدينار الأردني (د.أ). يمكنك تبديل اللحمة، إضافة صوص، أو طلب دبل — فقط اطلب.',
       addToCart: 'أضف للسلة',
@@ -351,13 +306,7 @@ export const siteConfigAr = {
       sides: 'أطباق جانبية',
       drinks: 'المشروبات',
     },
-    tags: {
-      'Popular': 'شائع',
-      'Best Seller': 'الأكثر مبيعاً',
-      'Crispy': 'مقرمش',
-    },
     about: {
-      eyebrow: 'التزامنا بالجودة',
       title: 'يدخل كرة، ويطلع سماش.',
       subtitle: 'كبس اللحم رقيقاً يعطيه أطرافاً أكثر، والأطراف هي ألذ ما فيه.',
       feature1Title: 'نكبس',
@@ -376,13 +325,11 @@ export const siteConfigAr = {
       km: 'كم',
     },
     location: {
-      eyebrow: 'موقعنا',
       title: 'فرعان في عمّان',
     },
     franchise: {
       title: 'عندك جَمعة؟',
       subtitle: 'أخبرنا بعدد الأشخاص والموعد، ونرد عليك بالسعر.',
-      button: 'اتصل بنا',
       opportunities: {
         catering: {
           title: 'الطلبات الخارجية',
@@ -399,7 +346,6 @@ export const siteConfigAr = {
       }
     },
     nav: {
-      quickLinks: 'روابط سريعة',
       menu: 'القائمة',
       about: 'كيف نطبخ',
       reviews: 'التقييمات',
@@ -407,7 +353,6 @@ export const siteConfigAr = {
       contact: 'اتصل بنا',
     },
     reviews: {
-      eyebrow: 'التقييمات',
       title: 'تقييم 139 شخصاً على جوجل',
       perPerson: 'أغلب الزبائن يدفعون 5 إلى 10 د.أ للشخص.',
       readOnGoogle: 'اقرأ التقييمات على جوجل',
@@ -419,19 +364,16 @@ export const siteConfigAr = {
     checkout: {
       title: 'إتمام الطلب',
       backToMenu: 'العودة إلى القائمة',
-      deliveryInfo: 'معلومات التوصيل',
       fullName: 'الاسم الكامل',
       phone: 'رقم الهاتف',
       phonePlaceholder: '079 123 4567',
       address: 'العنوان بالتفصيل',
       addressPlaceholder: 'اسم الشارع، رقم العمارة، رقم الشقة',
-      pickupBranch: 'اختر فرع الاستلام',
       notes: 'ملاحظات إضافية',
       notesPlaceholder: 'بدون بصل، صوص جانبي...',
       paymentMethod: 'طريقة الدفع',
       payCardDemo: 'دفع بالبطاقة (تجريبي)',
       cashOnDelivery: 'الدفع عند الاستلام',
-      orderSummary: 'ملخص الطلب',
       subtotal: 'المجموع الفرعي',
       deliveryFee: 'رسوم التوصيل',
       total: 'المجموع الكلي',
@@ -444,27 +386,18 @@ export const siteConfigAr = {
     },
     paymentResult: {
       successTitle: 'تم استلام الطلب!',
-      successDesc: 'تم تجهيز إشعار المطعم (وضع يدوي).',
       failureTitle: 'فشل الدفع',
-      failureDesc: 'حدثت مشكلة أثناء معالجة الدفع.',
-      whatsappReady: 'رسالة واتساب جاهزة للإرسال إلى المطعم.',
       sendWhatsapp: 'إرسال رسالة واتساب للمطعم',
       tryAgain: 'حاول مرة أخرى',
       returnHome: 'العودة للرئيسية',
     },
     contact: {
-      eyebrow: 'تواصل معنا',
-      title: 'أسئلة، طلبات خارجية، أو اقتراحات؟',
-      subtitle: 'أرسل لنا رسالة وسنرد عليك قريباً — أو تجاوز النموذج وراسلنا مباشرة على واتساب للرد السريع.',
-      whatsappBtn: 'راسلنا على واتساب',
       formName: 'الاسم',
-      formNamePlaceholder: 'اسمك الكريم',
       formPhone: 'رقم الهاتف',
       formMessage: 'الرسالة',
       formMessagePlaceholder: 'أخبرنا كيف يمكننا مساعدتك...',
       formSubmit: 'افتح في واتساب',
       thanksTitle: 'شكراً، {name}!',
-      thanksDesc: 'هذا نموذج تجريبي — في الموقع الفعلي، سيتم إرسال رسالتك إلى المطعم الآن.',
     }
   }
 };
@@ -477,7 +410,6 @@ export const menuItemsAr: MenuItem[] = [
     price: '4.50', 
     image: '/images/menu/classic-burger.webp',
     category: 'burgers',
-    tags: ['شائع'],
   },
   {
     id: 'double-smash',
@@ -487,7 +419,6 @@ export const menuItemsAr: MenuItem[] = [
     image: '/images/menu/double-smash.webp',
     category: 'burgers',
     featured: true,
-    tags: ['الأكثر مبيعاً'],
   },
   {
     id: 'crispy-chicken',
@@ -496,7 +427,6 @@ export const menuItemsAr: MenuItem[] = [
     price: '5.00',
     image: '/images/menu/crispy-chicken.webp',
     category: 'burgers',
-    tags: ['مقرمش'],
   },
   {
     id: 'loaded-fries',
@@ -524,6 +454,4 @@ export const menuItemsAr: MenuItem[] = [
     options: ['بيبسي', 'سفن أب', 'ميرندا'],
   },
 ];
-
-
 

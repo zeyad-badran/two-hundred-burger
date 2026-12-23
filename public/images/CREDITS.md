@@ -23,6 +23,3 @@ Several were cut out from their background, cropped or brightened.
 `logo.png` is the restaurant's own logo, cut out from the picture on its Talabat page
 (https://www.talabat.com/jordan/burger-two-hundred). It belongs to the restaurant: get the
 owner's approval, and the original file, before launch.
-
-The six `.jpg` files in this folder (`classic-burger.jpg` and so on) are the menu pictures
-on a coloured background, for database rows that still use the old paths.
