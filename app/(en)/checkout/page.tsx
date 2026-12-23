@@ -234,7 +234,7 @@ export default function CheckoutPage() {
                           )}
                         </div>
                         <div>
-                          <span className="font-ticket uppercase tracking-widest">{branch.name_en}</span>
+                          <span className="font-bold">{branch.name_en}</span>
                           <p className="text-sm mt-1">{branch.address_en}</p>
                         </div>
                       </div>

@@ -1,198 +1,157 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ShoppingCart, Globe } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { Menu, X, ShoppingBag } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
 import CartDrawer from '@/components/CartDrawer';
 import { useI18n } from '@/lib/i18n-context';
 import CartAddedToast from '@/components/cart/CartAddedToast';
+import Logo from '@/components/Logo';
+import MobileMenu from '@/components/MobileMenu';
+import { alexandria } from '@/lib/fonts';
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [current, setCurrent] = useState('');
+  const reduced = useReducedMotion();
   const { itemCount, state: { isHydrated } } = useCart();
   const { locale, dict } = useI18n();
   const pathname = usePathname() || '/';
 
-  const [isAnimating, setIsAnimating] = useState(false);
-  const prevItemCountRef = useRef(itemCount);
-
-  useEffect(() => {
-    if (isHydrated && itemCount > prevItemCountRef.current) {
-      setIsAnimating(true);
-      const timer = setTimeout(() => setIsAnimating(false), 300);
-      prevItemCountRef.current = itemCount;
-      return () => clearTimeout(timer);
-    }
-    prevItemCountRef.current = itemCount;
-  }, [itemCount, isHydrated]);
-
-  const switchLangUrl = locale === 'en' 
+  const home = locale === 'ar' ? '/ar' : '/';
+  const switchLangUrl = locale === 'en'
     ? `/ar${pathname === '/' ? '' : pathname}`
     : pathname.replace(/^\/ar/, '') || '/';
-
+  const count = isHydrated ? itemCount : 0;
   const isDemo = process.env.NEXT_PUBLIC_SITE_MODE === 'demo';
 
-  const NAV_LINKS = [
-    { label: dict.ui.menu.eyebrow, href: '/#menu' },
-    { label: dict.ui.about.eyebrow, href: '/#about' },
-    { label: dict.ui.hero.viewMenu, href: '/#reviews' }, // Could use a "Reviews" dict key if added, but for now we'll just hardcode or reuse. Let's use English/Arabic directly here if no dict key for reviews yet.
-    // Let's actually refine NAV_LINKS directly in render since we don't have all dictionary keys for them.
+  const links = [
+    { label: dict.ui.nav.menu, href: `${home}#menu` },
+    { label: dict.ui.nav.about, href: `${home}#about` },
+    { label: dict.ui.nav.reviews, href: `${home}#reviews` },
+    { label: dict.ui.nav.location, href: `${home}#location` },
+    { label: dict.ui.nav.contact, href: `${home}#contact` },
   ];
 
+  // Marks the last linked section to reach the upper third of the screen. In the hero nothing is marked.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    const sections = ['menu', 'about', 'reviews', 'location', 'contact']
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    const mark = () => {
+      const line = window.innerHeight * 0.35;
+      setCurrent(sections.filter((el) => el.getBoundingClientRect().top <= line).pop()?.id ?? '');
+    };
+    mark();
+    window.addEventListener('scroll', mark, { passive: true });
+    window.addEventListener('resize', mark);
+    return () => {
+      window.removeEventListener('scroll', mark);
+      window.removeEventListener('resize', mark);
+    };
+  }, [pathname]);
+
+  // The page behind stays still while the menu or the cart is open
+  useEffect(() => {
+    document.documentElement.style.overflow = open || isCartOpen ? 'hidden' : '';
+    return () => { document.documentElement.style.overflow = ''; };
+  }, [open, isCartOpen]);
 
   useEffect(() => {
-    if (open) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => { document.body.style.overflow = ''; };
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    // The menu only exists below lg, so widening the window closes it and frees the scroll
+    const wide = window.matchMedia('(min-width: 1024px)');
+    const onWide = () => wide.matches && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    wide.addEventListener('change', onWide);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      wide.removeEventListener('change', onWide);
+    };
   }, [open]);
 
   return (
     <>
-      {isDemo && (
-        <div className="fixed top-0 inset-x-0 z-[60] bg-sear/90 text-cream text-xs py-1.5 text-center font-medium backdrop-blur-sm">
-          {locale === 'en' ? 'Demo Mode: All orders and payments are simulated.' : 'الوضع التجريبي: جميع الطلبات والمدفوعات وهمية.'}
-        </div>
-      )}
-      <header
-        className={`fixed ${isDemo ? 'top-[28px]' : 'top-0'} inset-x-0 z-50 transition-all duration-300 ${
-          scrolled ? 'bg-char/90 backdrop-blur-md border-b border-char-line' : 'bg-transparent'
-        }`}
-      >
-      <div className="container flex h-20 items-center justify-between">
-        <a href="#top" className="font-display text-xl font-bold tracking-tight text-cream">
-          Two<span className="text-sear">Hundred</span>Burger
-        </a>
+      <header className="fixed inset-x-0 top-0 z-50 bg-crust text-paper-light">
+        {isDemo && (
+          <p className="border-b border-paper-light/20 px-4 py-1.5 text-center text-xs">
+            {locale === 'en' ? 'Demo mode: orders and payments are simulated.' : 'الوضع التجريبي: الطلبات والمدفوعات وهمية.'}
+          </p>
+        )}
+        {/* On computers the bar lines up with the outer letters of the hero word */}
+        <div className="container flex h-16 items-center justify-between gap-2 sm:gap-6 md:h-20 lg:grid lg:h-[5.5rem] lg:max-w-none lg:gap-4 xl:gap-6 lg:grid-cols-[1fr_auto_1fr] lg:px-[5.4vw]">
+          <a href={home} className="flex h-full shrink-0 items-center lg:justify-self-start">
+            <Logo alt={dict.name} priority className="max-[359px]:h-7 md:h-11 xl:h-[3.25rem] min-[1600px]:h-[3.75rem]" />
+          </a>
 
-        <nav className="hidden md:flex items-center gap-8">
-          <a href={locale === 'ar' ? '/ar#menu' : '/#menu'} className="text-sm text-cream transition-colors hover:text-sear">
-            {dict.ui.nav.menu}
-          </a>
-          <a href={locale === 'ar' ? '/ar#about' : '/#about'} className="text-sm text-cream transition-colors hover:text-sear">
-            {dict.ui.nav.about}
-          </a>
-          <a href={locale === 'ar' ? '/ar#reviews' : '/#reviews'} className="text-sm text-cream transition-colors hover:text-sear">
-            {dict.ui.nav.reviews}
-          </a>
-          <a href={locale === 'ar' ? '/ar#location' : '/#location'} className="text-sm text-cream transition-colors hover:text-sear">
-            {dict.ui.nav.location}
-          </a>
-          <a href={locale === 'ar' ? '/ar#contact' : '/#contact'} className="text-sm text-cream transition-colors hover:text-sear">
-            {dict.ui.nav.contact}
-          </a>
-        </nav>
-
-        <div className="hidden md:flex items-center gap-4">
-          <button
-            aria-label="Open cart"
-            className="relative text-cream hover:text-sear transition-colors"
-            onClick={() => setIsCartOpen(true)}
-          >
-            <ShoppingCart size={24} />
-            {isHydrated && itemCount > 0 && (
-              <span className={`absolute -top-1 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-ember text-[10px] font-bold text-cream transition-transform duration-300 ${isAnimating ? 'scale-125' : 'scale-100'}`}>
-                {itemCount}
-              </span>
-            )}
-          </button>
-          <a href={switchLangUrl} className="flex items-center gap-2 text-sm text-cream hover:text-sear transition-colors">
-            <Globe size={18} />
-            <span className="font-ticket uppercase tracking-widest">{locale === 'en' ? 'العربية' : 'EN'}</span>
-          </a>
-          <a href={dict.whatsappLink} target="_blank" rel="noopener noreferrer">
-            <Button variant="whatsapp" size="sm">
-              {dict.ui.hero.orderWhatsapp}
-            </Button>
-          </a>
-        </div>
-
-        <div className="flex md:hidden items-center gap-4">
-          <a href={switchLangUrl} className="text-cream hover:text-sear transition-colors">
-            <span className="font-ticket text-xs uppercase tracking-widest">{locale === 'en' ? 'ع' : 'EN'}</span>
-          </a>
-          <button
-            aria-label="Open cart"
-            className="relative text-cream"
-            onClick={() => setIsCartOpen(true)}
-          >
-            <ShoppingCart size={24} />
-            {isHydrated && itemCount > 0 && (
-              <span className={`absolute -top-1 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-ember text-[10px] font-bold text-cream transition-transform duration-300 ${isAnimating ? 'scale-125' : 'scale-100'}`}>
-                {itemCount}
-              </span>
-            )}
-          </button>
-          <button
-            aria-label="Toggle menu"
-            className="text-cream"
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <X size={26} /> : <Menu size={26} />}
-          </button>
-        </div>
-      </div>
-      <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
-      </header>
-
-      {open && (
-        <div className={`md:hidden fixed inset-0 z-40 bg-char/98 backdrop-blur-xl pt-28 px-8 pb-6 flex flex-col overflow-y-auto transition-all ${isDemo ? 'top-[28px]' : ''}`}>
-          <nav className="flex flex-col gap-8 text-3xl font-display mb-12">
-            <a href={locale === 'ar' ? '/ar#top' : '/#top'} onClick={() => setOpen(false)} className="text-cream hover:text-sear transition-colors">
-              {locale === 'en' ? 'Home' : 'الرئيسية'}
-            </a>
-            <a href={locale === 'ar' ? '/ar#menu' : '/#menu'} onClick={() => setOpen(false)} className="text-cream hover:text-sear transition-colors">
-              {dict.ui.nav.menu}
-            </a>
-            <a href={locale === 'ar' ? '/ar#about' : '/#about'} onClick={() => setOpen(false)} className="text-cream hover:text-sear transition-colors">
-              {dict.ui.nav.about}
-            </a>
-            <a href={locale === 'ar' ? '/ar#reviews' : '/#reviews'} onClick={() => setOpen(false)} className="text-cream hover:text-sear transition-colors">
-              {dict.ui.nav.reviews}
-            </a>
-            <a href={locale === 'ar' ? '/ar#location' : '/#location'} onClick={() => setOpen(false)} className="text-cream hover:text-sear transition-colors">
-              {dict.ui.nav.location}
-            </a>
-            <a href={locale === 'ar' ? '/ar#contact' : '/#contact'} onClick={() => setOpen(false)} className="text-cream hover:text-sear transition-colors">
-              {dict.ui.nav.contact}
-            </a>
+          <nav className="hidden h-full lg:flex">
+            {links.map((link) => {
+              const active = link.href.endsWith(`#${current}`);
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  aria-current={active ? 'location' : undefined}
+                  className={`relative flex items-center whitespace-nowrap px-2.5 text-base font-bold transition-colors duration-200 hover:text-cheese xl:px-3.5 xl:text-lg min-[1440px]:px-5 min-[1800px]:px-7 min-[1800px]:text-xl ${active ? 'text-cheese' : ''}`}
+                >
+                  {link.label}
+                  {active && (
+                    <motion.span
+                      layoutId="nav-mark"
+                      aria-hidden="true"
+                      className="absolute inset-x-2.5 bottom-0 h-1.5 bg-cheese xl:inset-x-3.5 min-[1440px]:inset-x-5 min-[1800px]:inset-x-7"
+                      transition={reduced ? { duration: 0 } : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    />
+                  )}
+                </a>
+              );
+            })}
           </nav>
-          
-          <div className="flex flex-col gap-4 mt-auto">
-            <button
-              onClick={() => { setOpen(false); setIsCartOpen(true); }}
-              className="flex items-center justify-between py-4 border-t border-char-line text-xl text-cream"
+
+          <div className="flex items-center gap-1 md:gap-3 lg:justify-self-end min-[1440px]:gap-5">
+            <a
+              href={switchLangUrl}
+              hrefLang={locale === 'en' ? 'ar' : 'en'}
+              lang={locale === 'en' ? 'ar' : 'en'}
+              className={`${locale === 'en' ? alexandria.className : ''} flex h-11 items-center px-1.5 text-[0.9375rem] font-semibold transition-colors hover:text-cheese sm:px-2 lg:text-base lg:font-bold xl:text-lg`}
             >
-              <span>{dict.ui.cart.title}</span>
-              <div className="flex items-center gap-2">
-                <ShoppingCart size={24} />
-                {isHydrated && itemCount > 0 && (
-                  <span className={`flex h-6 w-6 items-center justify-center rounded-full bg-ember text-xs font-bold text-cream transition-transform duration-300 ${isAnimating ? 'scale-125' : 'scale-100'}`}>
-                    {itemCount}
-                  </span>
-                )}
-              </div>
-            </button>
-            <a href={dict.whatsappLink} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-              <Button variant="whatsapp" className="w-full py-6 text-lg">
-                {dict.ui.hero.orderWhatsapp}
-              </Button>
+              {locale === 'en' ? 'العربية' : 'English'}
             </a>
+            <button
+              type="button"
+              aria-label={`${dict.ui.cart.title} (${count})`}
+              onClick={() => setIsCartOpen(true)}
+              className="flex h-12 items-center gap-1.5 rounded-md bg-cheese px-3 sm:gap-2 sm:px-5 text-crust transition-colors hover:bg-paper-light xl:h-14 xl:gap-3 xl:px-6"
+            >
+              <ShoppingBag size={22} aria-hidden="true" />
+              <span className="hidden text-lg font-bold xl:inline">{locale === 'en' ? 'Cart' : 'السلة'}</span>
+              {/* Re-keying replays the press each time the count changes */}
+              <span key={count} className={`figures min-w-[1ch] text-base font-bold xl:text-lg ${count > 0 ? 'press-once' : ''}`}>
+                {count}
+              </span>
+            </button>
+            <button
+              type="button"
+              aria-label={locale === 'en' ? 'Menu' : 'القائمة'}
+              aria-expanded={open}
+              className="flex h-11 w-11 items-center justify-center lg:hidden"
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <X size={26} /> : <Menu size={26} />}
+            </button>
           </div>
         </div>
-      )}
+      </header>
 
+      <AnimatePresence>
+        {open && <MobileMenu links={links} current={current} isDemo={isDemo} onClose={() => setOpen(false)} />}
+      </AnimatePresence>
+
+      <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
       <CartAddedToast onOpenCart={() => setIsCartOpen(true)} />
     </>
   );

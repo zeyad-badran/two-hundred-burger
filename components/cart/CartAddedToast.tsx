@@ -61,26 +61,26 @@ export default function CartAddedToast({ onOpenCart }: CartAddedToastProps) {
       role="status"
       aria-live="polite"
       className={`fixed bottom-8 left-0 right-0 mx-auto w-[90%] md:w-[28rem] md:bottom-10 md:left-auto md:right-10 z-[99999] transition-all duration-300 ease-out ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8 md:translate-y-0 md:translate-x-8 pointer-events-none'
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8 pointer-events-none'
       }`}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <div className="bg-char border-2 border-sear rounded-xl shadow-2xl p-4 md:p-6 flex flex-col gap-3 md:gap-4">
+      <div className="flex flex-col gap-2 rounded-lg bg-crust p-5">
         <div className="flex items-start gap-3 md:gap-4">
-          <CheckCircle2 className="text-ember shrink-0 mt-0.5 md:mt-1 md:w-7 md:h-7" size={24} />
+          <CheckCircle2 className="mt-0.5 shrink-0 text-cheese" size={24} />
           
           <div className="flex-1 min-w-0">
-            <p className="text-cream font-medium text-sm md:text-base leading-snug">
+            <p className="text-paper-light font-medium text-sm md:text-base leading-snug">
               <span className="font-semibold">{activeToast.item.name}</span> {dict.ui.menu.addedToCart}
             </p>
             {activeToast.cartQuantity > 1 && (
-              <p className="text-cream-muted text-xs md:text-sm mt-1">
+              <p className="text-paper text-xs md:text-sm mt-1">
                 {dict.ui.menu.quantity} <span className="font-ticket">{activeToast.cartQuantity}</span>
               </p>
             )}
             {activeToast.item.option && (
-              <p className="text-cream-muted text-xs md:text-sm mt-1">
+              <p className="text-paper text-xs md:text-sm mt-1">
                 {activeToast.item.option}
               </p>
             )}
@@ -88,7 +88,7 @@ export default function CartAddedToast({ onOpenCart }: CartAddedToastProps) {
 
           <button 
             onClick={handleClose}
-            className="text-cream-muted hover:text-cream transition-colors p-1 -mr-2 -mt-1 shrink-0"
+            className="text-paper hover:text-cheese transition-colors p-1 -mr-2 -mt-1 shrink-0"
             aria-label={dict.ui.menu.closeNotification}
           >
             <X size={18} className="md:w-5 md:h-5" />
@@ -102,7 +102,7 @@ export default function CartAddedToast({ onOpenCart }: CartAddedToastProps) {
                 handleClose();
                 onOpenCart();
               }}
-              className="text-xs md:text-sm font-ticket uppercase tracking-widest text-sear hover:text-sear/80 transition-colors"
+              className="py-1 font-bold text-cheese underline underline-offset-4"
             >
               {dict.ui.menu.viewCart}
             </button>

@@ -1,88 +1,68 @@
 import type { Config } from 'tailwindcss';
+import plugin from 'tailwindcss/plugin';
+
+// Colours are CSS variables (see app/globals.css) so the public site and the
+// staff screens (/kitchen, /admin) can share components with different palettes.
+const v = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
 
 const config: Config = {
   darkMode: ['class'],
-  content: [
-    './app/**/*.{ts,tsx}',
-    './components/**/*.{ts,tsx}',
-  ],
+  content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}'],
   theme: {
     container: {
       center: true,
-      padding: '1.25rem',
-      screens: {
-        '2xl': '1280px',
-      },
+      padding: 'clamp(1.25rem, 4vw, 2.5rem)',
+      screens: { '2xl': '1360px' },
     },
     extend: {
       colors: {
-        // === BRAND TOKENS ===
-        // "Char" — the near-black warm charcoal used as the base background.
+        // Page ground + raised surfaces
         char: {
-          DEFAULT: '#14100E',
-          soft: '#1C1613',
-          surface: '#231C18',
-          line: '#332924',
+          DEFAULT: v('ground'),
+          soft: v('ground-soft'),
+          surface: v('ground-surface'),
+          line: v('ground-line'),
+          dark: v('ground-surface'),
+          hover: v('ground-surface'),
         },
-        // "Ember" — the deep smoked-red accent (used sparingly, for heat/urgency).
-        ember: {
-          DEFAULT: '#C1440E',
-          dark: '#8A3009',
-          light: '#E2621F',
-        },
-        // "Sear" — the warm mustard/amber accent (primary CTA + highlight color).
-        sear: {
-          DEFAULT: '#E8A33D',
-          dark: '#C4842A',
-          light: '#F3C56C',
-        },
-        // "Cream" — off-white text color, warmer than pure white on dark bg.
-        cream: {
-          DEFAULT: '#F3EAE0',
-          muted: '#B8A99A',
-          dim: '#8A7B6E',
-        },
+        // Errors / urgency
+        ember: { DEFAULT: v('ember'), dark: v('ember-dark'), light: v('ember-light') },
+        // Main action colour
+        sear: { DEFAULT: v('sear'), dark: v('sear-dark'), light: v('sear-light') },
+        // Text
+        cream: { DEFAULT: v('ink'), muted: v('ink-muted'), dim: v('ink-dim') },
+        // Public site, taken from the restaurant's black, red and cheddar packaging.
+        // crust and ketchup: big fields. paper: reading surfaces. cheese: things to press.
+        paper: { DEFAULT: '#F3DFC0', light: '#FFF8EC' },
+        ketchup: { DEFAULT: '#B01217', dark: '#8E0C11' },
+        cheese: '#FFB627',
+        crust: '#14100E',
       },
       fontFamily: {
-        // Display face: Fraunces — warm, characterful serif for headlines.
-        display: ['var(--font-fraunces)', 'ui-serif', 'Georgia', 'serif'],
-        // Body face: Inter — clean, highly legible for paragraphs/UI.
-        body: ['var(--font-inter)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        // Mono/ticket face: used for prices, eyebrows, receipt-style labels.
-        ticket: ['var(--font-mono)', 'ui-monospace', 'monospace'],
-      },
-      backgroundImage: {
-        'grill-lines':
-          'repeating-linear-gradient(115deg, rgba(243,234,224,0.035) 0px, rgba(243,234,224,0.035) 1px, transparent 1px, transparent 14px)',
-        'ember-fade':
-          'linear-gradient(90deg, transparent 0%, #E8A33D 20%, #C1440E 50%, #E8A33D 80%, transparent 100%)',
-      },
-      boxShadow: {
-        card: '0 8px 30px -12px rgba(0,0,0,0.6)',
-        'card-hover': '0 20px 45px -15px rgba(193,68,14,0.35)',
+        display: ['var(--font-display)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        body: ['var(--font-body)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        ticket: ['var(--font-ticket)', 'var(--font-body)', 'ui-sans-serif', 'sans-serif'],
       },
       borderRadius: {
         lg: '0.75rem',
-        md: '0.5rem',
+        md: '0.625rem',
         sm: '0.375rem',
-      },
-      keyframes: {
-        'fade-up': {
-          '0%': { opacity: '0', transform: 'translateY(16px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        flicker: {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0.85' },
-        },
-      },
-      animation: {
-        'fade-up': 'fade-up 0.7s ease-out forwards',
-        flicker: 'flicker 3s ease-in-out infinite',
+        // Domed top, flat base: the silhouette of a bun
+        bun: '4.5rem 4.5rem 1rem 1rem',
+        'bun-sm': '3rem 3rem 0.75rem 0.75rem',
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [
+    require('tailwindcss-animate'),
+    // Wide enough for two columns: laptops, and tablets or windows that are not taller than they are wide
+    plugin(({ addVariant }) => {
+      addVariant('side', '@media (min-width: 1024px), (min-width: 768px) and (min-aspect-ratio: 1/1)');
+      addVariant('short', '@media (max-height: 720px)');
+      // Tall enough to pin a section while scrolling (not a phone on its side), and motion is welcome
+      addVariant('pin', '@media (min-height: 481px) and (prefers-reduced-motion: no-preference)');
+    }),
+  ],
 };
 
 export default config;

@@ -70,11 +70,10 @@ Almost all editable content lives in **`lib/site-config.ts`**:
 | Restaurant name, tagline | `siteConfig.name`, `siteConfig.tagline` |
 | Phone number | `siteConfig.phoneDisplay` / `phoneHref` |
 | WhatsApp number | `siteConfig.whatsappNumber` (currently `962790444939`, used across all "Order on WhatsApp" buttons) |
-| Address & Google Maps embed | `siteConfig.address` |
-| Opening hours | `siteConfig.hours` |
+| Google rating and number of reviews | `siteConfig.google` |
+| Branches: address, phone, hours, map link, delivery rates | `lib/branches.ts` |
 | Social media links | `siteConfig.social` |
 | Menu items, descriptions, prices | `menuItems` array |
-| Customer reviews | `reviews` array |
 
 You should **not need to touch component files** (`components/*.tsx`) for routine
 content updates — only for structural/design changes.
@@ -83,22 +82,16 @@ content updates — only for structural/design changes.
 
 ## 5. Images — What You Need to Add
 
-All images live in `public/images/`. The code currently points to these filenames
-(placeholders are referenced but the actual image files are **not included** — you
-need to add real or licensed stock photos before launch):
+All images live in `public/images/`. Every photo is a free Unsplash stock
+photo, listed in `public/images/CREDITS.md`. Replace them with the restaurant's own food
+photos before launch, keeping the same filenames:
 
-| Filename | Used for | Recommended size |
-|---|---|---|
-| `hero-burger.jpg` | Hero section main photo | 1200×1500px (portrait) |
-| `classic-burger.jpg` | Classic Burger menu card | 800×600px |
-| `double-smash.jpg` | Double Smash Burger menu card | 800×600px |
-| `crispy-chicken.jpg` | Crispy Chicken Burger menu card | 800×600px |
-| `loaded-fries.jpg` | Loaded Fries menu card | 800×600px |
-| `wings.jpg` | Chicken Wings menu card | 800×600px |
-| `soft-drinks.jpg` | Soft Drinks menu card | 800×600px |
-| `restaurant-interior.jpg` | About section | 1000×750px |
-| `og-cover.jpg` | Social share preview (Open Graph/Twitter) | 1200×630px |
-| `favicon.ico` | Browser tab icon | 32×32px (or 512×512 source) |
+| Folder | Used for |
+|---|---|
+| `hero/` | The burger that lands on the headline (transparent background) |
+| `menu/` | Menu items (transparent background, about 1000px) |
+| `kitchen/` | The press, sear, stack photos, the chicken feature and the group orders photo |
+| `og-cover.jpg` | Social share preview, 1200×630px |
 
 **Important:** Do not use photos scraped from Google Images, Instagram, Facebook,
 Talabat, or any other source you don't have rights to. Options:
@@ -117,7 +110,7 @@ you only need to drop in the correctly named files.
 ## 6. Arabic Language (Future)
 
 The site ships in English but is structured to make an Arabic version straightforward:
-- Text content is centralized in `lib/site-config.ts` and `menuItems`/`reviews` arrays.
+- Text content is centralized in `lib/site-config.ts`.
 - See the comment block in `app/layout.tsx` for the recommended approach
   (`app/[locale]/layout.tsx`, `dir="rtl"`, and an Arabic font pairing).
 
@@ -140,8 +133,8 @@ app/
   page.tsx           → assembles all sections + JSON-LD structured data
   globals.css        → Tailwind base styles, ticket-card + eyebrow utilities
 components/
-  Header.tsx, Hero.tsx, Menu.tsx, About.tsx, WhyChooseUs.tsx,
-  Reviews.tsx, Location.tsx, Franchise.tsx, Contact.tsx, Footer.tsx
+  Header.tsx, Hero.tsx, Menu.tsx, About.tsx, Feature.tsx,
+  Reviews.tsx, Delivery.tsx, Location.tsx, Contact.tsx, Footer.tsx
   WhatsAppFloatButton.tsx, FadeIn.tsx
   ui/                → button.tsx, input.tsx, textarea.tsx (shadcn-style)
 lib/

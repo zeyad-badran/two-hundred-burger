@@ -1,35 +1,9 @@
 import type { Metadata } from 'next';
-import { Inter, Fraunces, IBM_Plex_Mono, Cairo } from 'next/font/google';
 import '../../globals.css';
 import { siteConfigAr } from '@/lib/site-config';
 import { CartProvider } from '@/lib/cart-context';
 import { I18nProvider } from '@/lib/i18n-context';
-import { FloatingLangSwitcher } from '@/components/FloatingLangSwitcher';
-
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-body',
-});
-
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-display',
-});
-
-const plexMono = IBM_Plex_Mono({
-  weight: ['400', '500', '600'],
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-ticket',
-});
-
-const cairo = Cairo({
-  subsets: ['arabic'],
-  display: 'swap',
-  variable: '--font-arabic',
-});
+import { lalezar, alexandria } from '@/lib/fonts';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfigAr.url),
@@ -81,7 +55,7 @@ export const metadata: Metadata = {
     'geo.placename': 'عمّان',
   },
   icons: {
-    icon: '/favicon.ico',
+    icon: '/icon.svg',
   },
 };
 
@@ -91,12 +65,11 @@ export default function RootLayoutAr({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ar" dir="rtl" className={`${fraunces.variable} ${inter.variable} ${plexMono.variable} ${cairo.variable}`}>
-      <body className="bg-char-DEFAULT bg-char text-cream font-arabic">
+    <html lang="ar" dir="rtl" className={`${lalezar.variable} ${alexandria.variable}`}>
+      <body className="bg-char text-cream font-body">
         <I18nProvider locale="ar">
           <CartProvider>
             {children}
-            <FloatingLangSwitcher />
           </CartProvider>
         </I18nProvider>
       </body>

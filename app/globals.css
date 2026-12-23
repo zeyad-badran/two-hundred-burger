@@ -3,8 +3,46 @@
 @tailwind utilities;
 
 @layer base {
+  /* Public site: toasted bun, ketchup, black packaging */
+  :root {
+    --ground: 255 248 236;
+    --ground-soft: 249 236 213;
+    --ground-surface: 255 253 248;
+    --ground-line: 150 113 72;
+    --ink: 20 16 14;
+    --ink-muted: 84 66 52;
+    --ink-dim: 100 79 62;
+    --sear: 176 18 23;
+    --sear-light: 190 22 28;
+    --sear-dark: 142 12 17;
+    --ember: 138 10 16;
+    --ember-light: 176 18 23;
+    --ember-dark: 110 8 12;
+  }
+
+  /* Staff screens keep the dark, low-glare palette */
+  .staff-theme {
+    --ground: 20 16 14;
+    --ground-soft: 28 22 19;
+    --ground-surface: 35 28 24;
+    --ground-line: 51 41 36;
+    --ink: 243 234 224;
+    --ink-muted: 184 169 154;
+    --ink-dim: 138 123 110;
+    --sear: 232 163 61;
+    --sear-light: 243 197 108;
+    --sear-dark: 196 132 42;
+    --ember: 193 68 14;
+    --ember-light: 226 98 31;
+    --ember-dark: 138 48 9;
+  }
+
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 3.5rem;
+    /* Keeps the page from shifting sideways when the cart hides the scrollbar */
+    scrollbar-gutter: stable;
+    font-synthesis: none;
   }
 
   body {
@@ -15,45 +53,247 @@
     @apply font-display;
   }
 
-  /* Visible keyboard focus states — accessibility floor */
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
+  select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid theme('colors.sear.DEFAULT');
+    outline: 3px solid currentColor;
     outline-offset: 3px;
-    border-radius: 4px;
   }
 
   ::selection {
-    background-color: theme('colors.ember.DEFAULT');
-    color: theme('colors.cream.DEFAULT');
+    background-color: #ffb627;
+    color: #14100e;
   }
 }
 
 @layer components {
-  /* Eyebrow label — small ticket-style tag used above section headlines */
-  .eyebrow {
-    @apply inline-flex items-center gap-2 font-ticket text-xs uppercase tracking-[0.25em] text-sear;
+  /* Display type. Anybody can physically widen, so "pressed" copy gets wider. */
+  .type-flat {
+    @apply font-display;
+    font-weight: 850;
+    font-stretch: 135%;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .type-tall {
+    @apply font-display;
+    font-weight: 850;
+    font-stretch: 62%;
+    line-height: 0.95;
+  }
+  :lang(ar) .type-flat,
+  :lang(ar) .type-tall {
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0;
+  }
+  .figures {
+    font-variant-numeric: tabular-nums;
   }
 
-  /* Order-ticket card: perforated top edge referencing an open-kitchen order slip */
-  .ticket-card {
+  /* ---------- Hero: the burger lands on the word and dents it ----------
+     --p runs 0 to 1 as the hero scrolls away and keeps pressing the word flat. */
+  .smash-stage {
+    --p: 0;
+    --size: 17.6vw;
+    --burger: min(36vw, 50vh);
+    --m: 1; /* extra letter height on narrow screens */
+    --sink: calc(var(--size) * 0.66 * var(--m) * 0.5 * var(--p));
     position: relative;
-    @apply bg-char-surface border border-char-line rounded-lg;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .smash-burger {
+    position: relative;
+    z-index: 2;
+    width: var(--burger);
+    margin-bottom: calc(var(--size) * (var(--m) - 1) * 0.66 - var(--burger) * 0.03);
+    transform: translateY(var(--sink));
+    transform-origin: 50% 100%;
+    animation: burger-land 1.1s backwards;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .smash-burger img {
+    transform-origin: 50% 100%;
+    transition: transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .smash-word {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--size);
+    line-height: 0.72;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .smash-letter {
+    display: block;
+    font-stretch: var(--w);
+    transform: scaleY(calc(var(--h) * var(--m) * (1 - var(--p) * 0.5) * var(--press, 1)));
+    transform-origin: 50% calc(100% - 0.0845em); /* the baseline */
+    animation: letter-smash 0.8s 0.36s backwards;
+    transition: transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .is-scrolling .smash-letter {
+    transition: none;
+  }
+  .is-pressed .smash-burger img {
+    transform: translateY(calc(var(--size) * 0.12 * var(--m))) scale(1.04, 0.9);
+  }
+  .is-pressed .smash-letter {
+    --press: var(--give);
   }
 
-  .ticket-card::before {
-    content: '';
-    position: absolute;
-    top: -1px;
-    left: 0;
-    right: 0;
-    height: 8px;
-    background-image: radial-gradient(circle at 10px 0, transparent 6px, theme('colors.char.DEFAULT') 6.5px);
-    background-size: 20px 8px;
-    background-repeat: repeat-x;
+  /* Arabic letters join, so the kashida stroke stretches instead */
+  .smash-stage:lang(ar) {
+    --word: calc(var(--size) * 1.27);
+    --sink: calc(var(--word) * 0.12 * var(--p));
   }
+  .smash-stage:lang(ar) .smash-burger {
+    margin-bottom: calc(var(--word) * -0.5);
+  }
+  .smash-stage:lang(ar) .smash-word {
+    font-size: var(--word);
+    line-height: 0.78;
+    padding-bottom: 0.22em;
+    font-weight: 400;
+  }
+  .smash-kashida {
+    display: inline-block;
+    transform: scale(calc(1 + var(--p) * 0.12), calc(1 - var(--p) * 0.3));
+    transform-origin: 50% 88%;
+    animation: kashida-smash 0.8s 0.36s backwards;
+    transition: transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .is-pressed .smash-kashida {
+    transform: scale(1.04, 0.88);
+  }
+
+  @media (max-width: 767px) {
+    .smash-stage {
+      --size: 17.6vw;
+      --burger: min(62vw, 40vh);
+      --m: 1.75;
+    }
+    .smash-stage:lang(ar) {
+      --word: calc(var(--size) * 1.27);
+      --burger: min(56vw, 38vh);
+    }
+  }
+
+  /* Falls, loads its weight into the word, then eases up. No rebound. */
+  @keyframes burger-land {
+    0% { transform: translateY(-90vh); animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.45); }
+    38% { transform: translateY(0); animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1); }
+    52% { transform: translateY(calc(var(--size) * 0.1)) scale(1.05, 0.9); animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); }
+    100% { transform: none; }
+  }
+  @keyframes letter-smash {
+    0% { transform: scaleY(calc(1.9 * var(--m))); font-stretch: 70%; animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1); }
+    24% { transform: scaleY(calc(var(--h) * var(--m) * var(--give))); font-stretch: var(--w); animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); }
+    100% { transform: scaleY(calc(var(--h) * var(--m))); font-stretch: var(--w); }
+  }
+  @keyframes kashida-smash {
+    0% { transform: scale(0.6, 1.4); animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1); }
+    24% { transform: scale(1.03, 0.88); animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); }
+    100% { transform: none; }
+  }
+
+  /* The pressed photo. Always sits on its base. Stacked: narrows from both sides.
+     Beside the text: anchored to the outer edge of the page. */
+  .press-window { clip-path: inset(calc(var(--press-top) * 0.65) calc(var(--press-sides) * 0.38) 0 round 10px); }
+  @media (min-width: 1024px), (min-width: 768px) and (min-aspect-ratio: 1/1) {
+    .press-window { clip-path: inset(var(--press-top) 0 0 var(--press-sides) round 10px); }
+    [dir='rtl'] .press-window { clip-path: inset(var(--press-top) var(--press-sides) 0 0 round 10px); }
+  }
+
+  /* Dark menu cards: a warm lamp behind the food */
+  .lamp { background-image: radial-gradient(70% 45% at 50% 24%, rgb(232 126 34 / 0.34), transparent); }
+  @media (min-width: 1280px) {
+    .lamp { background-image: radial-gradient(48% 75% at 27% 50%, rgb(232 126 34 / 0.34), transparent); }
+    [dir='rtl'] .lamp { background-image: radial-gradient(48% 75% at 73% 50%, rgb(232 126 34 / 0.34), transparent); }
+  }
+
+  /* Menu: each block opens upward from a flat strip, then the food comes up.
+     Only applied after JS marks the block as waiting, so nothing is ever stuck hidden. */
+  .menu-block {
+    clip-path: inset(0 0 0 0 round var(--dome) var(--dome) 1rem 1rem);
+    transition: clip-path 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+    --dome: 3rem;
+  }
+  .menu-block .menu-food {
+    transition: transform 1s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform-origin: 50% 100%;
+  }
+  .menu-slot[data-waiting='true'] .menu-block {
+    clip-path: inset(82% 0 0 0 round 1rem 1rem 1rem 1rem);
+  }
+  .menu-slot[data-waiting='true'] .menu-food {
+    transform: translateY(35%) scale(1.08, 0.55);
+  }
+  @media (min-width: 768px) {
+    .menu-block { --dome: 4.5rem; }
+  }
+  @media (hover: hover) {
+    .menu-slot:not([data-waiting='true']):hover .menu-food {
+      transform: scale(1.05);
+      transition-duration: 0.5s;
+      transition-delay: 0s;
+    }
+  }
+
+  /* Pressed once: when food goes in the bag, and when the bag count changes */
+  .press-once {
+    animation: press-once 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transform-origin: 50% 100%;
+  }
+  @keyframes press-once {
+    35% { transform: scale(1.06, 0.8); }
+  }
+
+  /* Delivery distance slider */
+  .km-slider {
+    appearance: none;
+    height: 2.75rem;
+    background: transparent;
+    cursor: pointer;
+    --track: linear-gradient(to right, #14100e var(--fill), rgb(20 16 14 / 0.22) var(--fill));
+  }
+  [dir='rtl'] .km-slider {
+    --track: linear-gradient(to left, #14100e var(--fill), rgb(20 16 14 / 0.22) var(--fill));
+  }
+  .km-slider::-webkit-slider-runnable-track { height: 0.625rem; border-radius: 0.3125rem; background: var(--track); }
+  .km-slider::-moz-range-track { height: 0.625rem; border-radius: 0.3125rem; background: var(--track); }
+  .km-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 2.75rem;
+    height: 2rem;
+    margin-top: -0.6875rem;
+    border-radius: 1rem 1rem 0.375rem 0.375rem;
+    background: #b01217;
+  }
+  .km-slider::-moz-range-thumb {
+    width: 2.75rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 1rem 1rem 0.375rem 0.375rem;
+    background: #b01217;
+  }
+
+  /* Review stars fill from the reading side */
+  .stars-fill {
+    transition: clip-path 1.1s cubic-bezier(0.3, 0, 0.1, 1);
+    clip-path: inset(0 0 0 0);
+  }
+  [data-waiting='true'] > .stars-fill { clip-path: inset(0 100% 0 0); }
+  [dir='rtl'] [data-waiting='true'] > .stars-fill { clip-path: inset(0 0 0 100%); }
 }
 
 @layer utilities {
@@ -61,10 +301,10 @@
     text-wrap: balance;
   }
 
-  /* Respect reduced-motion preference across the whole site */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;

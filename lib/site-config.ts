@@ -24,26 +24,22 @@ export const siteConfigEn = {
   locale: 'en_US',
 
   // === CONTACT — change these to the real numbers ===
-  phoneDisplay: '+962 79 000 0000 (Demo)', 
-  phoneHref: 'tel:+962790000000', 
-  whatsappNumber: '962790000000',
+  phoneDisplay: '07 9755 5693',
+  phoneHref: 'tel:+962797555693',
+  whatsappNumber: '962790444939',
   get whatsappLink() {
     return `https://wa.me/${this.whatsappNumber}`;
   },
 
   // === LOCATION — replace with the real address + map embed ===
   address: {
-    line1: 'The Abdali Boulevard',
+    line1: 'Al-Bonayat St.',
     line2: 'Amman, Jordan',
-    mapLink: 'https://www.google.com/maps/search/Two+Hundred+Burger+Amman',
-    mapEmbedSrc: 'https://maps.google.com/maps?q=Two+Hundred+Burger,+Amman,+Jordan&t=&z=15&ie=UTF8&iwloc=&output=embed',
+    mapLink: 'https://www.google.com/maps/search/?api=1&query=Two+hundred+Burger+VVMW%2B5MW+Amman',
   },
 
-  // === OPENING HOURS — placeholder, replace with real hours ===
-  hours: [
-    { days: 'Sunday – Thursday', time: '12:00 PM – 12:00 AM (Pending Confirmation)' },
-    { days: 'Friday – Saturday', time: '1:00 PM – 1:00 AM (Pending Confirmation)' },
-  ],
+  // Google listing: update these two numbers now and then.
+  google: { rating: 4.6, count: 139, priceRange: 'JOD 5 to 10' },
 
   social: {
     instagram: 'https://instagram.com/', // (Pending Owner Setup)
@@ -54,9 +50,12 @@ export const siteConfigEn = {
   // Dictionary for component UI strings
   ui: {
     hero: {
-      viewMenu: 'View the Menu',
-      orderWhatsapp: 'Order via WhatsApp',
-      ratingText: 'Sample Rating (Demo)',
+      viewMenu: 'See the menu',
+      orderWhatsapp: 'Order on WhatsApp',
+      heading: 'Smashed to order in Amman',
+      subheading: 'to order in Amman',
+      intro: 'Fresh beef, pressed flat on a 400°F griddle until the edges go crisp. Tucked into buttered brioche.',
+      pressLabel: 'Press the burger',
     },
     offers: {
       title: 'Featured Offers',
@@ -64,15 +63,14 @@ export const siteConfigEn = {
     },
     menu: {
       eyebrow: 'The Menu',
-      title: 'Every item, made to order',
-      subtitle: 'Prices shown in Jordanian Dinar (JOD). Swap any patty, add extra sauce, or go double — just ask.',
-      addToCart: 'Add to Cart',
-      added: 'Added to Cart ✓',
+      title: 'Pick your smash',
+      subtitle: 'Prices are in Jordanian dinar. Want a different patty, extra sauce or a double? Just ask.',
+      addToCart: 'Add to cart',
+      added: 'Added to cart',
       addedToCart: 'added to your cart',
       viewCart: 'View Cart',
       quantity: '— quantity:',
       closeNotification: 'Close notification',
-      orderWhatsapp: 'or order on WhatsApp',
       currency: 'JOD',
     },
     cart: {
@@ -95,22 +93,30 @@ export const siteConfigEn = {
     },
     about: {
       eyebrow: 'Quality Commitment',
-      title: 'No compromises.',
-      subtitle: 'Every patty is smashed to order on a screaming-hot griddle to get those perfectly crispy edges and juicy center.',
-      feature1Title: 'Premium Beef',
-      feature1Desc: 'High-quality beef, ground fresh.',
-      feature2Title: 'Crispy Edges',
-      feature2Desc: 'Smashed on a 400°F griddle for maximum flavor.',
-      feature3Title: 'Daily Brioche',
-      feature3Desc: 'Freshly baked and butter-toasted for every order.',
+      title: 'It starts round. It leaves flat.',
+      subtitle: 'Pressing the beef thin gives it more edge, and the edge is the best part.',
+      feature1Title: 'Press',
+      feature1Desc: 'A ball of fresh ground beef goes under the press the moment you order.',
+      feature2Title: 'Sear',
+      feature2Desc: 'Thin patties on a 400°F griddle. The edges turn crisp, the middle stays juicy.',
+      feature3Title: 'Stack',
+      feature3Desc: 'Brioche toasted in butter, then cheese, pickles and house sauce.',
+    },
+    delivery: {
+      title: 'What will delivery cost?',
+      label: 'Your distance from the branch',
+      fee: 'Delivery fee',
+      tooFar: 'That is outside the {km} km delivery area. Order for pickup instead.',
+      note: 'Sample rates until the restaurant confirms them. Checkout works out the exact distance from your map pin.',
+      km: 'km',
     },
     location: {
       eyebrow: 'Find Us',
-      title: 'Visit us in Amman',
+      title: 'Two branches in Amman',
     },
     franchise: {
-      title: 'Catering, events & franchising',
-      subtitle: 'Interested in catering or business inquiries? This section can be customized after owner approval.',
+      title: 'Feeding a crowd?',
+      subtitle: 'Tell us how many people and when. We will reply with a price.',
       button: 'Contact Us',
       opportunities: {
         catering: {
@@ -130,15 +136,16 @@ export const siteConfigEn = {
     nav: {
       quickLinks: 'Quick Links',
       menu: 'Menu',
-      about: 'About',
+      about: 'How we cook',
       reviews: 'Reviews',
-      location: 'Location',
+      location: 'Locations',
       contact: 'Contact',
     },
     reviews: {
       eyebrow: 'Customer Reviews',
-      title: 'What they are saying',
-      demoNote: 'Sample review presentation based on general public customer sentiment. Final quotations require owner approval.',
+      title: 'Rated by 139 people on Google',
+      perPerson: 'Most people spend JOD 5 to 10 each.',
+      readOnGoogle: 'Read the Google reviews',
     },
     footer: {
       note: 'Note: Demo website concept built as a proposal. Brand assets and official details to be confirmed with owner. Not the official website.',
@@ -190,7 +197,7 @@ export const siteConfigEn = {
       formPhone: 'Phone',
       formMessage: 'Message',
       formMessagePlaceholder: 'Tell us what you need...',
-      formSubmit: 'Send Message',
+      formSubmit: 'Open in WhatsApp',
       thanksTitle: 'Thanks, {name}!',
       thanksDesc: 'This is a demo form — in the live site, your message would be sent to the restaurant now.',
     }
@@ -200,7 +207,7 @@ export const siteConfigEn = {
 // === MENU ITEMS ===
 // To add/remove/edit a menu item, just edit this array.
 // `image` paths point to /public/images/ — see README.md for the
-// exact list of images to add before launch.
+// list of images and where they come from.
 export type MenuItem = {
   id: string;
   name: string;
@@ -220,7 +227,7 @@ export const menuItemsEn: MenuItem[] = [
     name: 'Classic Smash Burger',
     description: 'Premium beef patty smashed to perfection, melted cheddar, crisp lettuce, fresh tomato, and our signature house sauce on a toasted brioche bun.',
     price: '4.50', 
-    image: '/images/classic-burger.jpg', 
+    image: '/images/menu/classic-burger.webp', 
     category: 'burgers',
     tags: ['Popular'],
   },
@@ -229,7 +236,7 @@ export const menuItemsEn: MenuItem[] = [
     name: 'Double Smash Burger',
     description: 'Two smashed premium beef patties, double melted cheddar, caramelized onions, and our secret smash sauce for the ultimate bold flavor.',
     price: '6.00',
-    image: '/images/double-smash.jpg',
+    image: '/images/menu/double-smash.webp',
     category: 'burgers',
     featured: true,
     tags: ['Best Seller'],
@@ -239,7 +246,7 @@ export const menuItemsEn: MenuItem[] = [
     name: 'Crispy Chicken Burger',
     description: 'Golden buttermilk-fried chicken thigh, zesty pickles, and spicy mayo served in a soft, buttery toasted bun.',
     price: '5.00',
-    image: '/images/crispy-chicken.jpg',
+    image: '/images/menu/crispy-chicken.webp',
     category: 'burgers',
     tags: ['Crispy'],
   },
@@ -248,7 +255,7 @@ export const menuItemsEn: MenuItem[] = [
     name: 'Loaded Fries',
     description: 'Crispy hand-cut fries smothered in melted cheddar cheese, signature smash sauce, and savory beef bits.',
     price: '3.25',
-    image: '/images/loaded-fries.jpg',
+    image: '/images/menu/loaded-fries.webp',
     category: 'sides',
   },
   {
@@ -256,44 +263,20 @@ export const menuItemsEn: MenuItem[] = [
     name: 'Chicken Wings',
     description: '6-piece tender chicken wings tossed in your choice of our house glaze, served with a creamy dipping sauce.',
     price: '4.00',
-    image: '/images/wings.jpg',
+    image: '/images/menu/wings.webp',
     category: 'sides',
   },
   {
     id: 'soft-drinks',
     name: 'Soft Drinks',
-    description: 'Pepsi, 7Up, Mirinda — ice cold, 330ml can.',
+    description: 'Pepsi, 7Up or Mirinda. Ice cold, 330ml.',
     price: '1.00',
-    image: '/images/soft-drinks.jpg',
+    image: '/images/menu/soft-drinks.webp',
     category: 'drinks',
+    options: ['Pepsi', '7Up', 'Mirinda'],
   },
 ];
 
-// === CUSTOMER REVIEWS (placeholder names, paraphrased sentiment) ===
-// Note: Review examples are paraphrased from public customer sentiment for demo purposes.
-export type Review = {
-  name: string;
-  rating: number;
-  text: string;
-};
-
-export const reviewsEn: Review[] = [
-  {
-    name: 'Ahmad A.',
-    rating: 5,
-    text: 'Absolutely incredible burgers! The patties are incredibly juicy with perfectly crispy edges. Best burger joint I’ve visited in Amman.',
-  },
-  {
-    name: 'Sara M.',
-    rating: 5,
-    text: 'The service is so fast even when they are busy. The loaded fries are out of this world and the portions are great value.',
-  },
-  {
-    name: 'Mohammad J.',
-    rating: 4,
-    text: 'A very clean place with a fantastic location in Amman. The crispy chicken is super crunchy and flavorful. Highly recommend!',
-  },
-];
 
 // ============================================================================
 // ARABIC TRANSLATIONS (RTL)
@@ -308,24 +291,20 @@ export const siteConfigAr = {
   url: process.env.NEXT_PUBLIC_APP_URL || 'https://two-hundred-burger.vercel.app',
   locale: 'ar_JO',
 
-  phoneDisplay: '+962 79 000 0000 (تجريبي)',
-  phoneHref: 'tel:+962790000000',
-  whatsappNumber: '962790000000',
+  phoneDisplay: '07 9755 5693',
+  phoneHref: 'tel:+962797555693',
+  whatsappNumber: '962790444939',
   get whatsappLink() {
     return `https://wa.me/${this.whatsappNumber}`;
   },
 
   address: {
-    line1: 'العبدلي بوليفارد',
+    line1: 'شارع البنيات',
     line2: 'عمّان، الأردن',
-    mapLink: 'https://www.google.com/maps/search/Two+Hundred+Burger+Amman',
-    mapEmbedSrc: 'https://maps.google.com/maps?q=Two+Hundred+Burger,+Amman,+Jordan&t=&z=15&ie=UTF8&iwloc=&output=embed',
+    mapLink: 'https://www.google.com/maps/search/?api=1&query=Two+hundred+Burger+VVMW%2B5MW+Amman',
   },
 
-  hours: [
-    { days: 'الأحد – الخميس', time: '12:00 م – 12:00 ص (بانتظار التأكيد)' },
-    { days: 'الجمعة – السبت', time: '1:00 م – 1:00 ص (بانتظار التأكيد)' },
-  ],
+  google: { rating: 4.6, count: 139, priceRange: '5 إلى 10 د.أ' },
 
   social: {
     instagram: 'https://instagram.com/',
@@ -338,7 +317,10 @@ export const siteConfigAr = {
     hero: {
       viewMenu: 'تصفح القائمة',
       orderWhatsapp: 'اطلب عبر واتساب',
-      ratingText: 'تقييم تجريبي كنموذج',
+      heading: 'سماش على طلبك في عمّان',
+      subheading: 'على طلبك في عمّان',
+      intro: 'لحم بقري طازج، يُكبس على صاج ساخن جداً حتى تتقرمش أطرافه، داخل خبز بريوش محمّص بالزبدة.',
+      pressLabel: 'اكبس البرغر',
     },
     offers: {
       title: 'عروض مميزة',
@@ -346,15 +328,14 @@ export const siteConfigAr = {
     },
     menu: {
       eyebrow: 'القائمة',
-      title: 'كل صنف، يُحضّر عند الطلب',
+      title: 'اختر السماش',
       subtitle: 'الأسعار بالدينار الأردني (د.أ). يمكنك تبديل اللحمة، إضافة صوص، أو طلب دبل — فقط اطلب.',
       addToCart: 'أضف للسلة',
-      added: 'تمت الإضافة ✓',
+      added: 'تمت الإضافة',
       addedToCart: 'تمت الإضافة إلى سلة الطلب',
       viewCart: 'عرض السلة',
       quantity: '— الكمية:',
       closeNotification: 'إغلاق الإشعار',
-      orderWhatsapp: 'أو اطلب عبر واتساب',
       currency: 'د.أ',
     },
     cart: {
@@ -367,7 +348,7 @@ export const siteConfigAr = {
     },
     categories: {
       burgers: 'البرغر',
-      sides: 'الأطباق الجانبية',
+      sides: 'أطباق جانبية',
       drinks: 'المشروبات',
     },
     tags: {
@@ -377,22 +358,30 @@ export const siteConfigAr = {
     },
     about: {
       eyebrow: 'التزامنا بالجودة',
-      title: 'لا تنازلات.',
-      subtitle: 'كل قرص لحم يُسحق على الصاج لطلبك، للحصول على تلك الحواف المقرمشة المثالية والعصارة الغنية.',
-      feature1Title: 'لحم فاخر',
-      feature1Desc: 'لحم بقري عالي الجودة ومفروم طازجاً.',
-      feature2Title: 'حواف مقرمشة',
-      feature2Desc: 'مسحوقة على صاج ساخن جداً لزيادة النكهة.',
-      feature3Title: 'خبز بريوش يومي',
-      feature3Desc: 'مخبوز طازج، ومحمص بالزبدة لكل طلب.',
+      title: 'يدخل كرة، ويطلع سماش.',
+      subtitle: 'كبس اللحم رقيقاً يعطيه أطرافاً أكثر، والأطراف هي ألذ ما فيه.',
+      feature1Title: 'نكبس',
+      feature1Desc: 'كرة لحم مفروم طازج تدخل تحت المكبس لحظة ما تطلب.',
+      feature2Title: 'نشوي',
+      feature2Desc: 'أقراص رقيقة على صاج ساخن جداً. الأطراف تتقرمش والوسط يبقى طرياً.',
+      feature3Title: 'نرصّ',
+      feature3Desc: 'بريوش محمّص بالزبدة، ثم الجبنة والمخلل وصوص المطعم.',
+    },
+    delivery: {
+      title: 'كم أجرة التوصيل؟',
+      label: 'المسافة بينك وبين الفرع',
+      fee: 'أجرة التوصيل',
+      tooFar: 'هذا خارج نطاق التوصيل ({km} كم). اطلب واستلم من الفرع.',
+      note: 'أسعار تجريبية حتى يؤكدها المطعم. عند إتمام الطلب نحسب المسافة الدقيقة من موقعك على الخريطة.',
+      km: 'كم',
     },
     location: {
       eyebrow: 'موقعنا',
-      title: 'زورونا في عمّان',
+      title: 'فرعان في عمّان',
     },
     franchise: {
-      title: 'تجهيز الحفلات والفعاليات',
-      subtitle: 'مهتم بخدمات الطعام أو الاستفسارات التجارية؟ هذا القسم يمكن تخصيصه بعد موافقة المالك.',
+      title: 'عندك جَمعة؟',
+      subtitle: 'أخبرنا بعدد الأشخاص والموعد، ونرد عليك بالسعر.',
       button: 'اتصل بنا',
       opportunities: {
         catering: {
@@ -412,15 +401,16 @@ export const siteConfigAr = {
     nav: {
       quickLinks: 'روابط سريعة',
       menu: 'القائمة',
-      about: 'عن المطعم',
+      about: 'كيف نطبخ',
       reviews: 'التقييمات',
-      location: 'موقعنا',
+      location: 'فروعنا',
       contact: 'اتصل بنا',
     },
     reviews: {
       eyebrow: 'التقييمات',
-      title: 'آراء العملاء',
-      demoNote: 'عرض تجريبي للمراجعات مبني على الانطباعات العامة للعملاء. الاقتباسات النهائية تحتاج إلى موافقة المالك.',
+      title: 'تقييم 139 شخصاً على جوجل',
+      perPerson: 'أغلب الزبائن يدفعون 5 إلى 10 د.أ للشخص.',
+      readOnGoogle: 'اقرأ التقييمات على جوجل',
     },
     footer: {
       note: 'ملاحظة: هذه نسخة تجريبية مصممة كنموذج. العلامة التجارية والتفاصيل الرسمية قيد التأكيد مع المالك. ليس الموقع الرسمي.',
@@ -472,7 +462,7 @@ export const siteConfigAr = {
       formPhone: 'رقم الهاتف',
       formMessage: 'الرسالة',
       formMessagePlaceholder: 'أخبرنا كيف يمكننا مساعدتك...',
-      formSubmit: 'إرسال الرسالة',
+      formSubmit: 'افتح في واتساب',
       thanksTitle: 'شكراً، {name}!',
       thanksDesc: 'هذا نموذج تجريبي — في الموقع الفعلي، سيتم إرسال رسالتك إلى المطعم الآن.',
     }
@@ -485,7 +475,7 @@ export const menuItemsAr: MenuItem[] = [
     name: 'برغر كلاسيك سماش',
     description: 'قرص لحم ممتاز مسحوق بإتقان، جبنة شيدر ذائبة، خس مقرمش، طماطم طازجة، وصوصنا الخاص في خبز بريوش محمص.',
     price: '4.50', 
-    image: '/images/classic-burger.jpg',
+    image: '/images/menu/classic-burger.webp',
     category: 'burgers',
     tags: ['شائع'],
   },
@@ -494,7 +484,7 @@ export const menuItemsAr: MenuItem[] = [
     name: 'دبل سماش برغر',
     description: 'قرصين من اللحم الممتاز، شيدر مضاعف، بصل مكرمل، وصوص السماش السري لنكهة قوية لا تُقاوم.',
     price: '6.00',
-    image: '/images/double-smash.jpg',
+    image: '/images/menu/double-smash.webp',
     category: 'burgers',
     featured: true,
     tags: ['الأكثر مبيعاً'],
@@ -504,7 +494,7 @@ export const menuItemsAr: MenuItem[] = [
     name: 'برغر دجاج مقرمش',
     description: 'فخذ دجاج مقرمش متبل بالحليب الرائب، مخلل، ومايونيز حار يقدم في خبز طري محمص بالزبدة.',
     price: '5.00',
-    image: '/images/crispy-chicken.jpg',
+    image: '/images/menu/crispy-chicken.webp',
     category: 'burgers',
     tags: ['مقرمش'],
   },
@@ -513,7 +503,7 @@ export const menuItemsAr: MenuItem[] = [
     name: 'بطاطا محمّلة',
     description: 'بطاطا مقرمشة مغطاة بصوص السماش، جبنة شيدر ذائبة، وقطع اللحم اللذيذة.',
     price: '3.25',
-    image: '/images/loaded-fries.jpg',
+    image: '/images/menu/loaded-fries.webp',
     category: 'sides',
   },
   {
@@ -521,35 +511,19 @@ export const menuItemsAr: MenuItem[] = [
     name: 'أجنحة دجاج',
     description: '6 قطع من أجنحة الدجاج الطرية بصوص المطعم الخاص، تقدم مع صوص للتغميس.',
     price: '4.00',
-    image: '/images/wings.jpg',
+    image: '/images/menu/wings.webp',
     category: 'sides',
   },
   {
     id: 'soft-drinks',
     name: 'مشروبات غازية',
-    description: 'بيبسي، سفن أب، ميرندا — باردة جداً، عبوة 330 مل.',
+    description: 'بيبسي أو سفن أب أو ميرندا. باردة جداً، 330 مل.',
     price: '1.00',
-    image: '/images/soft-drinks.jpg',
+    image: '/images/menu/soft-drinks.webp',
     category: 'drinks',
+    options: ['بيبسي', 'سفن أب', 'ميرندا'],
   },
 ];
 
-export const reviewsAr: Review[] = [
-  {
-    name: 'أحمد ع.',
-    rating: 5,
-    text: 'برغر لا يُصدق! اللحمة غنية بالعصارة مع حواف مقرمشة ومثالية. أفضل مطعم برغر زرته في عمّان.',
-  },
-  {
-    name: 'سارة م.',
-    rating: 5,
-    text: 'الخدمة سريعة جداً حتى وقت الذروة. البطاطا المحملة خيالية والكميات ممتازة مقابل السعر.',
-  },
-  {
-    name: 'محمد ج.',
-    rating: 4,
-    text: 'مكان نظيف جداً وموقعه رائع في عمّان. دجاج الكرسبي مقرمش ومليء بالنكهة. أنصح به بشدة!',
-  },
-];
 
 

@@ -224,7 +224,7 @@ export default function CheckoutPage() {
                           {branchId === branch.id && <div className="w-2.5 h-2.5 rounded-full bg-sear" />}
                         </div>
                         <div>
-                          <span className="font-ticket uppercase tracking-widest">{branch.name_ar}</span>
+                          <span className="font-bold">{branch.name_ar}</span>
                           <p className="text-sm mt-1">{branch.address_ar}</p>
                         </div>
                       </div>

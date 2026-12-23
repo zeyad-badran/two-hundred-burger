@@ -1,69 +1,69 @@
 'use client';
 
-import { Clock, MapPin, Phone } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import FadeIn from '@/components/FadeIn';
+import { useState } from 'react';
+import { buttonVariants } from '@/components/ui/button';
+import { branches } from '@/lib/branches';
 import { useI18n } from '@/lib/i18n-context';
 
+const mapSrc = (query: string, locale: string) =>
+  `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=15&hl=${locale}&output=embed`;
+
 export default function Location() {
-  const { dict } = useI18n();
+  const { dict, locale } = useI18n();
+  const [selectedId, setSelectedId] = useState(branches[0].id);
+  const ar = locale === 'ar';
+  const selected = branches.find((b) => b.id === selectedId) ?? branches[0];
+  const query = selected.id === 'al-bonayat' ? 'VVMW+5MW Amman, Jordan' : '200 Burger, The Abdali Boulevard, Amman, Jordan';
 
   return (
-    <section id="location" className="bg-char py-24 md:py-32">
-      <div className="container grid gap-14 md:grid-cols-2 md:items-start">
-        <FadeIn>
-          <p className="eyebrow">{dict.ui.location.eyebrow}</p>
-          <h2 className="mt-4 text-balance font-display text-4xl font-semibold text-cream sm:text-5xl">
-            {dict.ui.location.title}
-          </h2>
-
-          <div className="mt-8 space-y-6">
-            <div className="flex items-start gap-4">
-              <MapPin className="mt-1 shrink-0 text-sear" size={20} />
-              <a href={dict.address.mapLink} target="_blank" rel="noopener noreferrer" className="hover:text-sear transition-colors">
-                <p className="text-cream font-medium">{dict.address.line1}</p>
-                <p className="text-cream-muted text-sm">{dict.address.line2}</p>
-              </a>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <Clock className="mt-1 shrink-0 text-sear" size={20} />
-              <div className="flex-1 space-y-2">
-                {dict.hours.map((hourSet) => (
-                  <div key={hourSet.days} className="flex flex-col sm:flex-row justify-between border-b border-char-line pb-2 last:border-0 last:pb-0">
-                    <span className="text-cream-muted">{hourSet.days}</span>
-                    <span className="text-cream">{hourSet.time}</span>
+    <section id="location" className="bg-crust text-paper-light">
+      <div className="grid md:grid-cols-2">
+        <div className="py-20 pe-5 ps-[max(clamp(1.25rem,4vw,2.5rem),calc((100vw-1360px)/2+2.5rem))] md:py-28 md:pe-12">
+          <h2 className="type-flat text-[min(2.5rem,11vw)] lg:text-[3.5rem]">{dict.ui.location.title}</h2>
+          <div className="mt-10 space-y-4">
+            {branches.map((branch) => {
+              const open = branch.id === selected.id;
+              return (
+                <div key={branch.id} className={`rounded-lg transition-colors duration-300 ${open ? 'bg-cheese text-crust' : 'bg-paper-light/10'}`}>
+                  <h3 className="font-body">
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      onClick={() => setSelectedId(branch.id)}
+                      className="w-full rounded-lg px-6 py-5 text-start text-xl font-bold"
+                    >
+                      {ar ? branch.name_ar : branch.name_en}
+                    </button>
+                  </h3>
+                  <div className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? 'grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'}`}>
+                    <div className="overflow-hidden">
+                      <div className="px-6 pb-6 text-lg leading-relaxed">
+                        <p>{ar ? branch.address_ar : branch.address_en}</p>
+                        <p>{(ar ? branch.hours_ar : branch.hours_en) ?? (ar ? 'اتصل بالفرع لمعرفة الدوام' : 'Call the branch for opening hours')}</p>
+                        <div className="mt-5 flex flex-wrap gap-3">
+                          <a href={branch.google_maps_url} target="_blank" rel="noopener noreferrer" className={buttonVariants({ className: 'grow' })}>
+                            {ar ? 'الاتجاهات' : 'Get directions'}
+                          </a>
+                          <a href={`tel:+${branch.whatsapp}`} className={buttonVariants({ variant: 'outline', className: 'grow' })}>
+                            {ar ? 'اتصل' : 'Call'} <span dir="ltr" className="figures">{branch.phone}</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <Phone className="mt-1 shrink-0 text-sear" size={20} />
-              <a href={dict.phoneHref} className="text-cream-muted hover:text-sear">
-                {dict.phoneDisplay}
-              </a>
-            </div>
+                </div>
+              );
+            })}
           </div>
-
-          <a href={dict.whatsappLink} target="_blank" rel="noopener noreferrer">
-            <Button variant="whatsapp" size="lg" className="mt-9">
-              {dict.ui.hero.orderWhatsapp}
-            </Button>
-          </a>
-        </FadeIn>
-
-        <FadeIn delay={0.15} className="overflow-hidden rounded-lg border border-char-line">
-          <iframe
-            title="Restaurant Location"
-            src={dict.address.mapEmbedSrc}
-            width="100%"
-            height="420"
-            style={{ border: 0, filter: 'invert(100%) hue-rotate(180deg) brightness(85%) contrast(110%)' }}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-        </FadeIn>
+        </div>
+        <iframe
+          key={selected.id}
+          title={`${dict.name}, ${ar ? selected.name_ar : selected.name_en}`}
+          src={mapSrc(query, locale)}
+          className="h-[24rem] w-full border-0 bg-paper md:h-full"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
       </div>
     </section>
   );

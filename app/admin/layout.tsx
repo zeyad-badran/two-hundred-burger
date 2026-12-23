@@ -37,7 +37,7 @@ export default function AdminLayout({
 }>) {
   return (
     <html lang="en" dir="ltr" className={`${fraunces.variable} ${inter.variable} ${plexMono.variable}`}>
-      <body className="bg-char-DEFAULT bg-char text-cream font-body">
+      <body className="staff-theme bg-char text-cream font-body">
         {children}
       </body>
     </html>

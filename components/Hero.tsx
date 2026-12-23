@@ -1,91 +1,104 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import HeroVideoShowcase from '@/components/hero/HeroVideoShowcase';
+import { useRef, useState, type CSSProperties } from 'react';
+import Image from 'next/image';
+import { useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
+import { buttonVariants } from '@/components/ui/button';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { useI18n } from '@/lib/i18n-context';
+
+// Each letter: width axis, resting height, and how far it gives when pressed.
+// The middle letters sit under the burger, so they rest widest and shortest.
+const LETTERS = [
+  { char: 'S', w: '72%', h: 2.15, give: 0.93 },
+  { char: 'M', w: '78%', h: 1.7, give: 0.88 },
+  { char: 'A', w: '112%', h: 1.12, give: 0.82 },
+  { char: 'S', w: '140%', h: 0.96, give: 0.78 },
+  { char: 'H', w: '112%', h: 1.12, give: 0.82 },
+  { char: 'E', w: '78%', h: 1.7, give: 0.88 },
+  { char: 'D', w: '72%', h: 2.15, give: 0.93 },
+];
 
 export default function Hero() {
   const { dict, locale } = useI18n();
-  
-  // Split the tagline to match the 3-line design
-  const taglineLines = dict.tagline.split('.').map(s => s.trim()).filter(Boolean);
+  const [pressed, setPressed] = useState(false);
+  const release = () => setPressed(false);
+
+  // Scrolling away keeps pressing: the word flattens and the burger sinks with it.
+  const section = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end start'] });
+  useMotionValueEvent(scrollYProgress, 'change', (v) => {
+    if (reduced || !stage.current) return;
+    stage.current.style.setProperty('--p', Math.min(1, v * 1.3).toFixed(4));
+    stage.current.classList.toggle('is-scrolling', v > 0.001);
+  });
+
   return (
-    <section id="top" className="relative overflow-hidden bg-char pt-32 pb-20 md:pt-44 md:pb-28 min-h-[90vh] flex items-center">
-      
-      {/* FULL BACKGROUND VIDEO SHOWCASE */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <HeroVideoShowcase />
-        {/* Overlays for text readability */}
-        <div className={`absolute inset-0 ${locale === 'ar' ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-char/90 via-char/60 to-transparent`} />
-        <div className="absolute inset-0 bg-black/40" />
+    <section ref={section} id="top" className="relative overflow-hidden bg-ketchup pt-28 text-paper-light md:pt-32">
+      <h1 className="sr-only">{dict.ui.hero.heading}</h1>
+
+      <div ref={stage} className={`smash-stage ${pressed ? 'is-pressed' : ''}`}>
+        <button
+          type="button"
+          aria-label={dict.ui.hero.pressLabel}
+          className="smash-burger cursor-pointer"
+          onPointerDown={() => setPressed(true)}
+          onPointerUp={release}
+          onPointerLeave={release}
+          onPointerCancel={release}
+          onKeyDown={(e) => (e.key === ' ' || e.key === 'Enter') && setPressed(true)}
+          onKeyUp={release}
+          onBlur={release}
+        >
+          <Image
+            src="/images/hero/smash-burger.webp"
+            alt=""
+            width={1300}
+            height={1090}
+            priority
+            draggable={false}
+            sizes="(max-width: 767px) 70vw, 40vw"
+            className="h-auto w-full"
+          />
+        </button>
+
+        <div className="smash-word pointer-events-none text-paper-light" aria-hidden="true">
+          {locale === 'ar' ? (
+            <span className="smash-kashida">سمــــــــاش</span>
+          ) : (
+            LETTERS.map(({ char, w, h, give }, i) => (
+              <span
+                key={i}
+                className="smash-letter"
+                style={{ '--w': w, '--h': h, '--give': give } as CSSProperties}
+              >
+                {char}
+              </span>
+            ))
+          )}
+        </div>
       </div>
 
-      <div className="container relative z-10 max-w-2xl mx-0">
-        <div className="pr-4 md:pr-0">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="eyebrow mb-6"
+      <div className="container grid gap-6 pb-14 pt-7 md:grid-cols-2 md:items-center md:gap-8 xl:grid-cols-[1fr_1fr_auto] xl:gap-10 md:pb-16">
+        <p aria-hidden="true" className="type-flat text-[1.75rem] md:text-[2.25rem]">
+          {dict.ui.hero.subheading}
+        </p>
+        <p className="max-w-[46ch] text-lg leading-relaxed">{dict.ui.hero.intro}</p>
+        <div className="flex flex-wrap gap-3 md:col-span-2 xl:col-span-1">
+          <a
+            href={dict.whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonVariants({ variant: 'cheese', size: 'xl', className: 'w-full sm:w-auto' })}
           >
-            <span className="h-px w-8 bg-sear" />
-            <a href={dict.address.mapLink} target="_blank" rel="noopener noreferrer" className="hover:text-sear transition-colors">
-              {dict.address.line1}
-            </a>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-balance font-display text-5xl font-semibold leading-[1.05] text-cream sm:text-6xl lg:text-[4.2rem]"
-          >
-            {taglineLines[0]}
-            {taglineLines.length > 1 && <>.<br />{taglineLines[1]}</>}
-            {taglineLines.length > 2 && <>.<br /><span className="text-sear">{taglineLines[2]}.</span></>}
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-6 max-w-md text-lg text-cream font-medium drop-shadow-md"
-          >
-            {dict.description.replace('نسخة تجريبية. ', '').replace('Demo website concept built as a proposal. ', '')}
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="mt-9 flex flex-wrap items-center gap-4"
-          >
-            <a href="#menu">
-              <Button size="lg">{dict.ui.hero.viewMenu}</Button>
-            </a>
-            <a href={dict.whatsappLink} target="_blank" rel="noopener noreferrer">
-              <Button variant="whatsapp" size="lg">
-                {dict.ui.hero.orderWhatsapp}
-              </Button>
-            </a>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.45 }}
-            className="mt-10 inline-flex items-center gap-2 rounded-full border border-char-line bg-char-surface px-4 py-2"
-          >
-            <div className="flex text-sear">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <svg key={i} xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="0" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              ))}
-            </div>
-            <span className="text-sm text-cream-muted">
-              {dict.ui.hero.ratingText}
-            </span>
-          </motion.div>
+            <WhatsAppIcon />
+            {dict.ui.hero.orderWhatsapp}
+          </a>
+          <a href="#menu" className={buttonVariants({ variant: 'outlineLight', size: 'xl', className: 'w-full sm:w-auto' })}>
+            {dict.ui.hero.viewMenu}
+          </a>
         </div>
       </div>
     </section>

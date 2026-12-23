@@ -1,14 +1,23 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
+import Image from 'next/image';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import FadeIn from '@/components/FadeIn';
 import { useI18n } from '@/lib/i18n-context';
 
+// Catering, events, franchise and general questions all go to the same
+// WhatsApp number, so they share one section and one form.
 export default function Contact() {
   const { dict, locale } = useI18n();
+  const t = dict.ui.contact;
+  const topics = Object.values(dict.ui.franchise.opportunities);
+  const frame = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: frame, offset: ['start end', 'end start'] });
+  const drift = useTransform(scrollYProgress, [0, 1], reduced ? ['0%', '0%'] : ['-7%', '7%']);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
@@ -16,99 +25,73 @@ export default function Contact() {
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    const whatsappUrl = `${dict.whatsappLink}?text=${whatsappPrefill}`;
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    const text = locale === 'ar'
+      ? `مرحباً! اسمي ${name}.\nالهاتف: ${phone}\nالرسالة: ${message}`
+      : `Hi! My name is ${name}.\nPhone: ${phone}\nMessage: ${message}`;
+    window.open(`${dict.whatsappLink}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     setSent(true);
   }
 
-  const whatsappPrefill = encodeURIComponent(
-    locale === 'ar' 
-      ? `مرحباً! اسمي ${name || '___'}.\nالهاتف: ${phone || '___'}\nالرسالة: ${message || '___'}`
-      : `Hi! My name is ${name || '___'}.\nPhone: ${phone || '___'}\nMessage: ${message || '___'}`
-  );
+  const label = 'mb-1.5 block text-base font-bold';
 
   return (
-    <section id="contact" className="bg-char py-24 md:py-32">
-      <div className="container grid gap-14 md:grid-cols-2">
-        <FadeIn>
-          <p className="eyebrow">{dict.ui.contact.eyebrow}</p>
-          <h2 className="mt-4 text-balance font-display text-4xl font-semibold text-cream sm:text-5xl">
-            {dict.ui.contact.title}
-          </h2>
-          <p className="mt-4 max-w-md text-cream-muted">
-            {dict.ui.contact.subtitle}
-          </p>
+    <section id="contact" className="bg-paper-light py-20 text-crust md:py-28">
+      <div className="container grid gap-10 lg:grid-cols-12">
+        <div ref={frame} className="relative aspect-[4/3] overflow-hidden rounded-bun-sm md:aspect-[2/1] md:rounded-bun lg:col-span-5 lg:aspect-[4/5]">
+          <motion.div style={{ y: drift }} className="absolute inset-x-0 -inset-y-[8%]">
+          <Image
+            src="/images/kitchen/sharing-fries.webp"
+            alt={locale === 'ar' ? 'وعاء بطاطا مغطاة بالجبنة واللحم على طاولة خشب' : 'A bowl of fries under cheese and beef on a wooden table'}
+            fill
+            sizes="(max-width: 1024px) 100vw, 40vw"
+            className="object-cover"
+          />
+          </motion.div>
+        </div>
 
-          <div className="mt-8 flex flex-wrap gap-4">
-            <a href={`${dict.whatsappLink}?text=${whatsappPrefill}`} target="_blank" rel="noopener noreferrer">
-              <Button size="lg" variant="whatsapp">
-                {dict.ui.contact.whatsappBtn}
-              </Button>
-            </a>
-            <a href={dict.phoneHref}>
-              <Button size="lg" className="bg-char-soft text-cream border border-char-line hover:bg-char hover:border-sear">
-                {dict.phoneDisplay}
-              </Button>
-            </a>
-          </div>
-        </FadeIn>
+        <div className="lg:col-span-7 lg:ps-4">
+          <h2 className="type-flat text-[min(2.75rem,12vw)] md:text-[4rem]">{dict.ui.franchise.title}</h2>
+          <p className="mt-4 max-w-[46ch] text-lg leading-relaxed">{dict.ui.franchise.subtitle}</p>
 
-        <FadeIn delay={0.1}>
+          <dl className="mt-8 grid gap-5 sm:grid-cols-3">
+            {topics.map((topic) => (
+              <div key={topic.title}>
+                <dt className="font-bold">{topic.title}</dt>
+                <dd className="mt-1 text-base leading-relaxed">{topic.description}</dd>
+              </div>
+            ))}
+          </dl>
+
           {sent ? (
-            <div className="ticket-card flex h-full flex-col items-center justify-center p-10 text-center">
-              <p className="font-display text-xl text-cream">{dict.ui.contact.thanksTitle.replace('{name}', name || 'friend')}</p>
-              <p className="mt-2 text-sm text-cream-muted">
-                {locale === 'ar' ? 'تم تجهيز رسالتك للواتساب.' : 'Your message has been prepared for WhatsApp.'}
+            <div className="mt-10" role="status">
+              <p className="type-flat text-[1.75rem]">{t.thanksTitle.replace('{name}', name)}</p>
+              <p className="mt-2 leading-relaxed">
+                {locale === 'ar'
+                  ? 'رسالتك جاهزة في واتساب. اضغط إرسال هناك لتصلنا.'
+                  : 'Your message is ready in WhatsApp. Press send there so it reaches us.'}
               </p>
+              <button type="button" onClick={() => setSent(false)} className="mt-3 font-bold underline underline-offset-4">
+                {locale === 'ar' ? 'تعديل الرسالة' : 'Edit the message'}
+              </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="ticket-card space-y-4 p-6 sm:p-8">
+            <form onSubmit={handleSubmit} className="mt-10 grid gap-5 sm:grid-cols-2">
               <div>
-                <label htmlFor="name" className="mb-1.5 block text-xs uppercase tracking-wider text-cream-dim">
-                  {dict.ui.contact.formName}
-                </label>
-                <Input
-                  id="name"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder={dict.ui.contact.formNamePlaceholder}
-                />
+                <label htmlFor="name" className={label}>{t.formName}</label>
+                <Input id="name" autoComplete="name" required value={name} onChange={(e) => setName(e.target.value)} />
               </div>
-
               <div>
-                <label htmlFor="phone" className="mb-1.5 block text-xs uppercase tracking-wider text-cream-dim">
-                  {dict.ui.contact.formPhone}
-                </label>
-                <Input
-                  id="phone"
-                  type="tel"
-                  required
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="07XX XXX XXX"
-                />
+                <label htmlFor="phone" className={label}>{t.formPhone}</label>
+                <Input id="phone" type="tel" autoComplete="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="07X XXX XXXX" />
               </div>
-
-              <div>
-                <label htmlFor="message" className="mb-1.5 block text-xs uppercase tracking-wider text-cream-dim">
-                  {dict.ui.contact.formMessage}
-                </label>
-                <Textarea
-                  id="message"
-                  required
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder={dict.ui.contact.formMessagePlaceholder}
-                />
+              <div className="sm:col-span-2">
+                <label htmlFor="message" className={label}>{t.formMessage}</label>
+                <Textarea id="message" required value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t.formMessagePlaceholder} />
               </div>
-
-              <Button type="submit" className="w-full">
-                {dict.ui.contact.formSubmit}
-              </Button>
+              <Button type="submit" size="lg" className="w-full sm:w-auto sm:justify-self-start">{t.formSubmit}</Button>
             </form>
           )}
-        </FadeIn>
+        </div>
       </div>
     </section>
   );
